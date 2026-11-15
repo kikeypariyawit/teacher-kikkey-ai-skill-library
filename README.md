@@ -58,6 +58,10 @@ Approved references define identity/state. Prompts direct what those approved as
 - `monetization-strategist` — Realistic creator revenue systems.
 - `workflow-router` — Routes complex requests to the smallest useful skill chain.
 
+## Apps
+
+- `apps/little-english-test-lab/` — Little English Test Lab: kindergarten English practice-test web app (7 parallel forms, practice mode, parent reports). Thai parent guide in its `README.md`.
+
 ## Repository structure
 
 ```text

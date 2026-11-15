@@ -1,3 +1,9 @@
+# 5.2.0 — Little English Test Lab app — 2026-11-15
+
+- Added `apps/little-english-test-lab/`: a standalone, offline-capable web app for a 4-year-old's English practice tests on iPad/iPhone. 7 measurement forms (A baseline, B–G re-tests) × 24 original items (Listening 8 · Reading 7 · Writing 5 · Speaking 4), one demo example per part, optional odd-one-out + A–Z supplement scored separately, and a separate 56-item practice bank.
+- Exam mode locks submitted forms, resumes after pause/refresh, counts only successful listening plays (2 per item by default), and never shows keys, scripts or right/wrong to the child. Parent area (behind a parent gate) compares forms on equal scales (/20 auto + /4 speaking), separates independent vs assisted scores, scores speaking later, recommends 1–2 practice skills and exports CSV / printable report / JSON backup. Data stays in the device's browser.
+- Content checks (`tests/validate-content.mjs`), a mutation check proving they catch faults, and a Playwright end-to-end suite (`tests/e2e.cjs`). Results in `apps/little-english-test-lab/TEST_REPORT.md`.
+
 # 5.1.0 — Code animation skill — 2026-11-05
 
 - Vendored `XiaoyeCodes/code-animation-prompts` (commit 103ac7e) as a project skill at `.claude/skills/code-animation-prompts/` (341 style prompts, 196 reference stills, picker, `styles.py`, `render_video.py`). Demo `.mp4` files omitted to keep the repo small; upstream free-share license kept as `UPSTREAM_LICENSE.md`.
