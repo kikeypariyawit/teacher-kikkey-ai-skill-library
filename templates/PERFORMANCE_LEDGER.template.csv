@@ -1,0 +1,2 @@
+post_id,platform,series,episode,publish_datetime,length_sec,metric_age_hours,views,reach,avg_watch_sec,full_watch_pct,stayed_pct,likes,comments,shares,saves,new_followers,search_pct,hook_type,story_pattern,emotion,cliffhanger_shape,variable_tested,boosted,notes
+EXAMPLE-01,tiktok,example-series,1,2026-12-01 19:30,75,72,0,,0,0,,0,0,0,0,0,,contradiction,status-reversal,anger,reveal,,no,delete example rows before use

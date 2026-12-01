@@ -1,7 +1,7 @@
 ---
 name: vertical-drama-retention-director
-description: Engineer opening clarity, viewer-question continuity, reveal cadence, emotional momentum, completion pressure and episode-to-episode desire for vertical drama, with analytics-based repair and anti-clickbait payoff control.
-version: 2.0.0
+description: Engineer opening clarity, viewer-question continuity, reveal cadence, emotional momentum, send-worthy peaks, completion pressure and episode-to-episode desire for vertical drama, with metric-to-beat repair from the channel's own numbers and anti-clickbait payoff control.
+version: 2.1.0
 ---
 
 # vertical-drama-retention-director
@@ -30,7 +30,9 @@ Do not use to force fake twists, arbitrary danger or clickbait that breaks the s
 
 Initial seconds matter on short-form platforms, but timing heuristics are not laws. Verify current platform guidance before making current claims.
 
-Current research snapshot: docs/VERTICAL_DRAMA_RESEARCH_2026-09-20.md
+Current research snapshots: docs/VERTICAL_DRAMA_RESEARCH_2026-09-20.md and docs/VIRAL_STORY_RESEARCH_2026-12-01.md
+
+Tag every number: `OWN[...]` (channel data via `content-performance-analyst`) > `PLATFORM[...]` > `BENCH[...]` > `HEURISTIC`. When the project has a `HOOK_AND_PATTERN_BANK`, start from its `PROVEN` hooks and cliffhanger shapes before inventing new ones.
 
 ## Required inputs
 
@@ -260,6 +262,24 @@ When retention data is available:
 
 Do not assume every retention drop is solved by faster cutting.
 
+### 12a. Metric-to-beat diagnosis
+
+Read platform numbers against the channel's own baseline (never a generic target) and map them to a beat layer:
+
+| Signal vs own baseline | Layer to repair first | Typical fix |
+|---|---|---|
+| Low hold / high swipe-away | Opening frame + first line | Start later in the conflict; one legible promise; face/action in upper third |
+| Good hold, low average watch % | Middle carry | Add a tactic change, partial payment or reveal at the curve drop |
+| Good watch %, low completion | Final section | Trim after the peak; cut on the cliffhanger, not after it |
+| Good completion, low shares | Peak beat | Make the peak specific and high-arousal; add a send-worthy reason |
+| Low next-episode carry | Cliffhanger / discoverability | Change the cliffhanger shape; label EP number; playlist |
+
+Use the retention curve timestamps to name beat IDs. Ask `content-performance-analyst` for the numbers if they are not in context.
+
+### 12b. Design one send-worthy peak
+
+Every episode should contain one beat a viewer would forward to a specific person — injustice that demands a reaction, a satisfying status reversal, a jaw-drop reveal, a line people will quote, a warning worth passing on. Place it before the cliffhanger so the episode pays something before it withholds. High-arousal emotions (anger, anxiety, awe, amusement) are linked to sharing; low-arousal sadness is not. `RESEARCH[Berger & Milkman 2012]`
+
 ### 13. Run anti-clickbait QA
 
 The hook, packaging and cliffhanger must be paid for by the story.
@@ -284,7 +304,9 @@ For a full episode return:
 - emotional contrast notes
 - cliffhanger pressure statement
 - recent-cliffhanger repetition check
-- analytics diagnosis when data is supplied
+- analytics diagnosis when data is supplied (metric → beat → fix, with `OWN[...]` tags)
+- send-worthy peak (beat ID + why someone would forward it)
+- test variable for this episode (for `content-performance-analyst`)
 - handoff notes to 'cinematic-director', 'performance-director' and shot planning
 
 ## Retention map schema
@@ -313,7 +335,9 @@ For each beat:
 - Quiet beats retain pressure.
 - Repetition is removed.
 - The ending changes next-state pressure.
-- Analytics are interpreted cautiously.
+- Analytics are interpreted cautiously and against the channel's own baseline.
+- One send-worthy peak exists and lands before the cliffhanger.
+- Every number carries an evidence tag.
 - No claim of guaranteed virality or guaranteed retention is made.
 
 ## Operating rules

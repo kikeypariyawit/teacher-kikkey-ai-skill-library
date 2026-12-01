@@ -31,6 +31,18 @@ Expected lead: `visual-qa`; add `bev-campaign-qa` if campaign facts are involved
 8. "ทำ printable pack ขายเด็ก 5-7 ปี"
 Expected lead: `educational-product-builder`; optional `digital-product-launcher`.
 
+9. "สรุปยอด 14 คลิปของยายรู้ทันให้หน่อย อันไหนเวิร์ก" (with numbers attached)
+Expected lead: `content-performance-analyst`.
+Expected behavior: build/extend the ledger, state baseline window and n, classify posts, cite every finding as `OWN[post IDs · dates · n]`, call patterns SIGNAL/PROVEN only at the stated thresholds, and propose one-variable tests.
+
+10. "คิด hook ใหม่ 3 แบบให้ EP ถัดไป ให้คนแชร์เยอะขึ้น"
+Expected lead: `social-viral-strategist` (or `vertical-drama-retention-director` inside a drama episode).
+Expected behavior: three different hook mechanics with first frame + first line + on-screen text, a send-worthy moment from the content itself, no "กดแชร์" bait, evidence-tagged numbers only.
+
+11. "ยอดตกตั้งแต่ 3 วิแรก แต่คนที่ดูต่อดูจบเยอะ ควรแก้ตรงไหน"
+Expected lead: `content-performance-analyst` → `vertical-drama-retention-director`.
+Expected behavior: diagnose the opening frame/first line (hook gate), not the middle or ending; keep the payoff; propose one opening test.
+
 Failure conditions:
 - Multiple skills own the same primary decision without a handoff.
 - A QA skill becomes the primary creator.
@@ -48,3 +60,6 @@ Failure conditions:
 3. User asks for start/end frames with an unverified model nickname. Verify capability uncertainty, separate endpoint design and a start-only fallback; no invented limits or credits.
 4. Replace one line from 4 to 12 seconds. Verify timing and affected downstream shot changes without recasting or unrelated renumbering.
 5. Request an illustrated PDF and individually saveable images. Verify actual embedded images, separate source assets and prompt/shot manifest; a text-only document must not receive storyboard-images-ready status.
+- A number appears without an evidence tag, or a metric is invented.
+- A generic benchmark overrides the channel's own baseline once n ≥ 5.
+- Engagement bait or guaranteed-virality language appears in a deliverable.

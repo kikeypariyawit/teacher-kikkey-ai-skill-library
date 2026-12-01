@@ -30,7 +30,8 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Final campaign audit → `bev-campaign-qa`
 
 ### Social
-- Viral concept / hooks / retention → `social-viral-strategist`
+- Viral concept / hooks / send-worthy moments / packaging / series mechanics → `social-viral-strategist`
+- Own-numbers analysis / สรุปยอด / why a post flopped / which hooks or patterns work / test design → `content-performance-analyst`
 - Finished social caption → `caption-conversion-writer`
 
 ### AI Drama
@@ -138,6 +139,9 @@ Use the narrowest single specialist skill or short chain needed; do not invoke t
 ### Roblox commercial game
 `roblox-retention-game-director` → `roblox-economy-monetization-director` (only when economy/monetization is in scope) → implementation handoff to Codex/Roblox Studio → post-release analytics feedback into the smallest affected skill
 
+### Post-release learning loop (any series)
+User shares analytics → `content-performance-analyst` (ledger, own baseline, diagnosis, pattern bank, next tests) → smallest affected creative owner (`social-viral-strategist`, `vertical-drama-retention-director` or `ai-drama-story-engine`). Research snapshot: `docs/VIRAL_STORY_RESEARCH_2026-12-01.md`.
+
 ### Educational product
 `educational-product-builder` → `digital-product-launcher` → `social-viral-strategist` / `caption-conversion-writer`
 
@@ -159,6 +163,8 @@ Use the narrowest single specialist skill or short chain needed; do not invoke t
 14. For Roblox, instrument onboarding/progression/economy hypotheses before guessing from anecdotes when data can be collected.
 15. For Roblox, do not trade join time, memory or low-end mobile usability for an unnecessarily large world.
 16. For Roblox purchases, protect non-payer viability, receipt integrity and current paid-random-item policy compliance.
+17. Every number in a creative or strategy output carries an evidence tag: `OWN[...]`, `PLATFORM[...]`, `RESEARCH[...]`, `INDUSTRY[...]`, `BENCH[...]` or `HEURISTIC`. The channel's own baseline outranks third-party benchmarks. Never invent metrics.
+18. For short-form social and vertical drama, design one send-worthy moment from the content itself; never use engagement bait.
 
 ## Cinematic production standard
 For prestige / cinematic / โปรดักชัน 100 ล้าน briefs, load the producer's bundled prestige-direction reference for production design, location geometry, performance, camera/light, edit and sound. When the scene's scale is a story function, use `cinematic-setpiece-director`; when a location must recur as authored world design, use `ai-production-designer`. Use model capability evidence before tool-specific controls. Treat the requested budget as an artistic aspiration, not spending authorization. Skill handoffs do not require parallel agents. Preserve existing smallest-chain routing.

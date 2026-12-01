@@ -24,8 +24,10 @@ Approved references define identity/state. Prompts direct what those approved as
 - `bev-campaign-qa` — Campaign accuracy, consistency and conversion QA.
 
 ### Social
-- `social-viral-strategist` — Hooks, concepts and social retention.
+- `social-viral-strategist` — Concepts, 3-mechanic hooks, send-worthy moments, packaging/search keywords, series mechanics and test plans, grounded in platform signals and sharing research.
+- `content-performance-analyst` — The channel's own numbers: Performance Ledger, own-baseline multiples, metric-to-beat diagnosis, Hook & Pattern Bank, one-variable experiments (`scripts/ledger_report.py`).
 - `caption-conversion-writer` — Finished captions with clarity, trust and conversion.
+- Dated evidence lives in `docs/VIRAL_STORY_RESEARCH_2026-12-01.md`; every number in an output carries an evidence tag (`OWN` / `PLATFORM` / `RESEARCH` / `INDUSTRY` / `BENCH` / `HEURISTIC`).
 
 ### AI Drama Studio
 - `ai-drama-episode-producer` — Lead orchestrator for complete episodes and final-approve packages.
@@ -57,6 +59,24 @@ Approved references define identity/state. Prompts direct what those approved as
 - `digital-product-launcher` — Offer, packaging, validation and launch plan.
 - `monetization-strategist` — Realistic creator revenue systems.
 - `workflow-router` — Routes complex requests to the smallest useful skill chain.
+
+## Performance learning loop
+
+```text
+plan  → social-viral-strategist / ai-drama-story-engine / vertical-drama-retention-director
+post  → read TikTok Studio / Reels insights / YouTube Studio / FB dashboard
+learn → content-performance-analyst
+        PERFORMANCE_LEDGER.csv → scripts/ledger_report.py → own baseline, BREAKOUT/WIN/NORMAL/UNDER
+        → HOOK_AND_PATTERN_BANK (TEST → SIGNAL → PROVEN / RETIRED)
+        → next 1–3 one-variable tests
+plan again, starting from PROVEN patterns
+```
+
+Run the report locally:
+
+```bash
+python3 skills/content-performance-analyst/scripts/ledger_report.py my_ledger.csv
+```
 
 ## Repository structure
 
@@ -224,5 +244,7 @@ Recommended instruction for a new AI-drama Work task:
 - Patch: wording / QA refinements
 - Minor: meaningful workflow/resources added without changing major ownership
 - Major: repository-wide ownership or routing changes
+
+Studio v5.2 adds the viral-story performance loop: research-backed hooks and send-worthy moments, plus an analyst that cites the channel's own numbers.
 
 Studio v5 adds a dedicated cinematic set-piece and AI production-design layer, grand-scene decomposition, complexity budgeting, crowd/scale strategy and dated current model evidence while preserving v4 story/retention architecture.

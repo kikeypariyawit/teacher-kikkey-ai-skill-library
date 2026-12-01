@@ -1,7 +1,7 @@
 ---
 name: ai-drama-episode-producer
 description: Create or continue cinematic AI drama with canon lock, story, vertical retention, cast, reference architecture, performance, authored production design, grand setpieces, storyboard, model routing, start/end frames, prompts, edit/sound and continuity QA.
-version: 4.0.0
+version: 4.1.0
 ---
 
 # ai-drama-episode-producer
@@ -126,6 +126,7 @@ Examples:
 16. **Project-state update plan** — specify exact post-approval updates for canonical files.
 17. **Pre-generation QA** — repair critical story, retention, performance, visual, continuity and generation-risk issues.
 18. **Final approval package** — return the corrected production-ready version, not an unresolved suggestion list.
+19. **Post-release learning loop** (after publishing, when the user shares analytics) — hand the numbers to `content-performance-analyst`; feed its `SIGNAL`/`PROVEN` patterns and metric-to-beat diagnosis into the next episode's story and retention passes. Never block pre-generation work waiting for analytics.
 
 ## Model-routing evidence rule
 
