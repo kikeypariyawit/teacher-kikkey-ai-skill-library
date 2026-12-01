@@ -1,3 +1,14 @@
+# 5.2.0 — Viral Story & Performance Loop — 2026-12-01
+
+- Added `content-performance-analyst` (v1.0.0): Performance Ledger, metric dictionary for TikTok / Reels / Shorts / Facebook, own-baseline rule (median of up to 10 comparable posts), BREAKOUT / WIN / NORMAL / UNDER classes, metric-to-beat diagnosis table, SIGNAL / PROVEN / RETIRE pattern thresholds, one-variable experiment rules and handoffs.
+- Added `skills/content-performance-analyst/scripts/ledger_report.py` (stdlib only) to compute rates, baseline multiples, series carry and pattern groups from a ledger CSV.
+- Rewrote `social-viral-strategist` to v2.0.0: signal model per video section, 12 hook mechanics with Thai examples, first-frame rules, send-worthy moment and comment engine, packaging for search, series mechanic, originality/AI-label gate, test plan.
+- Upgraded `vertical-drama-retention-director` to v2.1.0 with metric-to-beat diagnosis and a required send-worthy peak.
+- Upgraded `ai-drama-story-engine` to v4.1.0 with dominant emotion + share-trigger beat, audience-proven pattern input, free-to-paid ladder and signature-vs-novelty rules.
+- Upgraded `ai-drama-episode-producer` (4.1.0) and `workflow-router` (1.3.0) with the post-release learning loop and routing.
+- Added `docs/VIRAL_STORY_RESEARCH_2026-12-01.md` (platform signals, benchmarks, sharing research, micro-drama market, Thailand, AI-label and originality policies) and the evidence-tag convention.
+- Added `templates/PERFORMANCE_LEDGER.template.csv` and `templates/HOOK_AND_PATTERN_BANK.template.md`; AGENTS.md quality rules 17–18; smoke tests 9–11.
+
 # 5.1.0 — Code animation skill — 2026-11-05
 
 - Vendored `XiaoyeCodes/code-animation-prompts` (commit 103ac7e) as a project skill at `.claude/skills/code-animation-prompts/` (341 style prompts, 196 reference stills, picker, `styles.py`, `render_video.py`). Demo `.mp4` files omitted to keep the repo small; upstream free-share license kept as `UPSTREAM_LICENSE.md`.

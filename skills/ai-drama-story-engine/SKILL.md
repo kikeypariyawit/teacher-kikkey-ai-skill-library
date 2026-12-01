@@ -1,7 +1,7 @@
 ---
 name: ai-drama-story-engine
-description: Design bingeable short-form AI drama with causal episode structure, character-driven escalation, promise/payoff control, twists, cliffhangers, season anti-sag architecture, production-aware complexity, and analytics-ready handoffs.
-version: 4.0.0
+description: Design bingeable short-form AI drama with causal episode structure, character-driven escalation, promise/payoff control, twists, cliffhangers, season anti-sag architecture, share-trigger beats, free-to-paid episode ladders, audience-proven patterns from the channel's own numbers, production-aware complexity, and analytics-ready handoffs.
+version: 4.1.0
 ---
 
 # ai-drama-story-engine
@@ -30,7 +30,9 @@ Use for:
 
 Platform behavior and vertical-drama conventions evolve. Treat timing heuristics as defaults to inspect, not immutable laws. When making a current platform claim, verify current evidence.
 
-Current research snapshot: docs/VERTICAL_DRAMA_RESEARCH_2026-09-20.md
+Current research snapshots: docs/VERTICAL_DRAMA_RESEARCH_2026-09-20.md and docs/VIRAL_STORY_RESEARCH_2026-12-01.md
+
+Tag every number: `OWN[...]` > `PLATFORM[...]` / `RESEARCH[...]` / `INDUSTRY[...]` > `BENCH[...]` > `HEURISTIC`.
 
 ## Required inputs
 
@@ -43,6 +45,7 @@ Use the best available combination of:
 - audience promise
 - production constraints and available generation tools
 - prior episode analytics or retention observations when available
+- the project's `HOOK_AND_PATTERN_BANK` / findings from `content-performance-analyst` (which story patterns, payoff types, emotions and cliffhanger shapes the channel's own audience rewarded)
 
 If the user already approved characters, relationships, visual identities or prior episodes, treat them as locked canon unless explicitly changed.
 
@@ -82,6 +85,18 @@ The first few episodes should collectively establish:
 - one credible reason to continue beyond the initial shock
 
 Do not spend all major reveals in the opening just to create noise.
+
+### Free-to-paid ladder (when episodes may be sold or unlocked)
+
+Micro-drama platforms typically give the first episodes free and charge per episode or by subscription after that (`INDUSTRY[MPA 2026; THE STANDARD 2026-06-22]`, verify the current platform model). If the series may be monetised this way:
+- mark the planned last free episode in the season map
+- place the strongest early cliffhanger at that episode, backed by a real story turn
+- make every free episode pay at least one promise so the paywall feels earned, not extorted
+- keep the free block self-sufficient enough to also work as social clips
+
+### Signature vs novelty
+
+Define what the audience should recognise every episode (character signature, catchphrase, tone, visual identity) and what must change every episode (conflict, tactic, location function, payoff). A signature that is hard to copy protects the series; template sameness risks audience fatigue and platform demonetisation of repetitive content (`PLATFORM[YouTube inauthentic content policy]`).
 
 ### Anti-sag rule
 
@@ -127,6 +142,11 @@ For each episode state:
 - why this episode cannot be removed without weakening the season
 
 If the episode has no unique job, merge or redesign it.
+
+Also state:
+- **dominant emotion** of the episode — prefer high-arousal (anger at injustice, anxiety/suspense, awe, amusement); low-arousal sadness should turn into anger, hope or awe before the end (`RESEARCH[Berger & Milkman 2012]`)
+- **share-trigger beat** — the one scene a viewer would forward to a specific person, and why
+- **audience-proven pattern used** (from the Pattern Bank, with its evidence tag) or "new test" with the one variable being tested
 
 ### 3. Design the structural hook
 
@@ -268,6 +288,8 @@ When audience-retention data exists:
 - distinguish packaging/opening mismatch from story weakness
 - preserve beats that consistently hold attention
 - repair the smallest causal section first
+- read series carry (EP n+1 views ÷ EP n views at the same metric age) as the cliffhanger's report card
+- promote story patterns to the season plan only when `content-performance-analyst` marks them `SIGNAL` or `PROVEN`; keep `TEST` patterns as experiments
 
 Do not rewrite canon from one noisy metric.
 
@@ -312,6 +334,8 @@ For a full episode handoff include:
 - canon inherited from prior episode
 - episode job
 - episode question
+- dominant emotion + share-trigger beat
+- audience-proven pattern used (with evidence tag) or the test variable
 - structural hook
 - character decision chain
 - scene-by-scene beats
@@ -331,7 +355,8 @@ For a season pass also include:
 - reveal/payoff ladder
 - relationship-state ladder
 - anti-sag axis changes
-- novelty map
+- novelty map + signature elements
+- free-to-paid ladder (if monetised by episode)
 - production-complexity strategy
 
 ## Final QA
@@ -347,6 +372,8 @@ For a season pass also include:
 - Episode plausibly fits target runtime.
 - Story remains feasible for the stated production method.
 - Analytics, when available, inform rather than dictate rewriting.
+- Each episode has one share-trigger beat with a high-arousal emotion.
+- Numbers cited in the handoff carry evidence tags; none are invented.
 
 ## Operating rules
 
