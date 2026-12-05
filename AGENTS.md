@@ -59,6 +59,10 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Code-rendered motion graphics / animated title cards / HTML-to-MP4 in a chosen style → `code-animation-prompts` (in `.claude/skills/`; free-share license, never resell). BEV and ghost-series style picks + Openjutsu notes: `docs/CODE_ANIMATION_AND_OPENJUTSU_GUIDE.md`
 - Never face/body-swap real children from BEV footage; character swaps only for approved fictional characters or consenting adults.
 
+### 3D Shorts (code-rendered)
+- 3D video made "in here" / What-if science-space Shorts / faceless 3D explainer channel / client 3D explainer clip → `code-3d-shorts-studio` (script → ElevenLabs VO with word timings → Three.js seek(t) film → GPU render → ffmpeg mix). Photoreal human acting shots → `ai-video-model-router` as hybrid B-roll.
+- Channel revenue plan → `monetization-strategist` with `docs/AI_3D_SHORTS_RESEARCH_AND_30DAY_PLAN_2026-12-05.md` (Shorts RPM is cents; YPP thresholds must be re-checked).
+
 ### Image
 - Concept + prompt + art direction → `image-art-director`
 - Final visual audit → `visual-qa`

@@ -1,0 +1,483 @@
+<!--
+ART-DIRECTION CARD — "What if the Moon vanished?" (EP01, 9:16, 30 fps, ~39.6 s)
+subject   : Earth + Moon, procedural (no external assets), story told in 6 beats synced to the VO
+mood      : awe · unease · relief
+palette   : #02040c space · #0a5c86 ocean · #ffb15c city/sun warm · #5aa8ff atmosphere · #ffd34d caption accent
+light     : one sun direction per beat (custom shaders), atmosphere rim + back-shell glow, bloom on emissives
+hero mat  : Earth shader (fbm continents, ocean glint, ice caps, city lights, clouds), Moon shader (worley craters + maria)
+camera    : long-ish lenses (22–44° vFOV), slow eased dollies, hard cuts between beats, impact shake on the shatter
+post      : UnrealBloom (thr 0.8) → ACES (OutputPass) → vignette + grain + flash
+text      : HTML overlay, Kanit 800, word-by-word captions at y≈1230, headline top 12–22%, Shorts-safe zones
+-->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>EP01 Moon</title>
+<style>
+@font-face { font-family: K; font-weight: 800; src: url(/tools/node_modules/@fontsource/kanit/files/kanit-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: K; font-weight: 600; src: url(/tools/node_modules/@fontsource/kanit/files/kanit-latin-600-normal.woff2) format('woff2'); }
+html,body { margin:0; background:#000; width:1080px; height:1920px; overflow:hidden; }
+canvas { position:absolute; inset:0; }
+#ui { position:absolute; inset:0; pointer-events:none; font-family:K, sans-serif; color:#fff; }
+.title { position:absolute; left:70px; right:70px; top:250px; text-align:center; font-weight:800; font-size:104px; line-height:1.0;
+  letter-spacing:-1px; text-transform:uppercase; text-shadow:0 6px 30px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9); }
+.title em { font-style:normal; color:#ffd34d; }
+.kicker { display:block; font-weight:600; font-size:40px; letter-spacing:8px; color:#9fd0ff; margin-bottom:14px; }
+#cap { position:absolute; left:60px; right:60px; top:1190px; text-align:center; font-weight:800; font-size:92px; line-height:1.05;
+  text-transform:uppercase; -webkit-text-stroke:3px rgba(0,0,0,.85); paint-order:stroke fill; text-shadow:0 8px 24px rgba(0,0,0,.7); }
+#cap span { display:inline-block; margin:0 12px; transform-origin:50% 70%; }
+#cap span.on { color:#ffd34d; }
+.call { position:absolute; font-weight:800; font-size:64px; padding:14px 30px; border-radius:22px; background:rgba(6,14,34,.62);
+  border:2px solid rgba(140,200,255,.55); box-shadow:0 0 40px rgba(90,168,255,.25); white-space:nowrap; text-transform:uppercase; }
+.call small { display:block; font-weight:600; font-size:30px; letter-spacing:5px; color:#9fd0ff; }
+#end { position:absolute; left:0; right:0; top:1120px; text-align:center; }
+#end .f { display:inline-block; font-weight:800; font-size:58px; padding:20px 46px; border-radius:60px; background:#ffd34d; color:#0b1020; }
+</style></head>
+<body>
+<div id="ui">
+  <div class="title" id="title"></div>
+  <div id="cap"></div>
+  <div class="call" id="call"></div>
+  <div id="end"><span class="f">FOLLOW FOR MORE “WHAT IF?”</span></div>
+</div>
+<script type="importmap">{ "imports": {
+  "three": "/tools/node_modules/three/build/three.module.js",
+  "three/addons/": "/tools/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1080, H = 1920, DURATION = 39.6, OFF = 0.3;
+window.DURATION = DURATION;
+
+// ---------- VO words (ElevenLabs eleven_v4 alignment, seconds in the VO file) ----------
+const WORDS = [["What",.16,.32],["if",.4,.48],["the",.56,.64],["Moon",.72,.96],["vanished...",1.2,2.32],["tonight?",2.4,2.96],
+["First,",4,4.48],["the",4.56,4.64],["night",4.72,4.88],["sky",4.96,5.28],["goes",5.36,5.6],["dark.",5.68,6.16],["No",6.56,6.72],["moonlight.",6.8,7.36],["Just",7.76,7.92],["stars.",8.2,8.56],
+["Then,",9.04,9.68],["the",9.72,9.76],["oceans",9.92,10.4],["calm",10.48,10.72],["down.",10.8,11.4],["Without",11.6,11.92],["the",11.96,12],["Moon's",12.08,12.32],["pull,",12.4,13.04],["tides",13.08,13.44],["shrink",13.52,13.84],["to",13.92,14],["about",14.08,14.24],["a",14.32,14.48],["third",14.6,14.72],["of",14.76,14.8],["their",14.88,15.04],["size.",15.28,15.72],
+["But",16.048,16.08],["the",16.12,16.16],["real",16.24,16.48],["danger",16.56,17.04],["is",17.28,17.44],["slower.",17.52,18.32],["The",18.4,18.48],["Moon",18.64,18.8],["keeps",18.88,19.12],["Earth's",19.2,19.52],["tilt",19.6,19.84],["steady.",19.92,20.72],["Without",20.92,21.12],["it,",21.16,21.44],["over",21.52,21.84],["millions",21.92,22.32],["of",22.4,22.48],["years,",22.68,23.04],["our",23.12,23.28],["planet",23.44,23.6],["could",23.68,23.84],["wobble...",23.92,24.56],["and",24.6,24.64],["the",24.72,24.88],["seasons",25.08,25.36],["could",25.44,25.68],["swing",25.76,26.08],["to",26.16,26.24],["extremes.",26.4,27.24],
+["The",27.504,27.52],["good",27.6,27.68],["news?",27.76,28.4],["The",28.44,28.48],["Moon",28.56,28.8],["isn't",28.88,29.12],["going",29.28,29.44],["anywhere",29.52,29.92],["fast.",30,30.72],["It",30.8,30.88],["drifts",30.92,31.16],["away",31.2,31.52],["just",31.6,31.84],["3.8",31.92,32.48],["cm",32.64,33.2],["a",33.28,33.36],["year.",33.44,34.08],
+["So",34.293,34.32],["look",34.4,34.56],["up",34.64,34.72],["tonight...",34.8,35.6],["and",35.68,35.76],["say",35.84,35.92],["thanks.",36.08,36.8]]
+  .map(([w,a,b]) => ({ w, a: a + OFF, b: b + OFF }));
+// chunk into caption groups: break after punctuation or 3 words
+const CHUNKS = []; { let cur = [];
+  WORDS.forEach((x, i) => { cur.push(x); const p = /[.,?!]$|\.\.\.$/.test(x.w);
+    if (p || cur.length === 3 || i === WORDS.length - 1) { CHUNKS.push(cur); cur = []; } }); }
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeOut = (k) => 1 - Math.pow(1 - clamp(k), 3);
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// piecewise eased camera path: keys = [[t, pos[], look[], fov]]
+function camPath(t, keys) {
+  if (t <= keys[0][0]) return keys[0];
+  for (let i = 0; i < keys.length - 1; i++) { const A = keys[i], B = keys[i + 1];
+    if (t <= B[0]) { const k = ease((t - A[0]) / (B[0] - A[0]));
+      return [t, A[1].map((v, j) => lerp(v, B[1][j], k)), A[2].map((v, j) => lerp(v, B[2][j], k)), lerp(A[3], B[3], k)]; } }
+  return keys[keys.length - 1];
+}
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const gl = renderer.getContext(); const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+console.log('GPU:', dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'n/a');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010207);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.01, 400);
+
+// ---------- GLSL ----------
+const NOISE = `
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+float fbm(vec3 p){ float a=0.5, s=0.0; for(int i=0;i<6;i++){ s+=a*snoise(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=0.5; } return s; }
+float fbm3(vec3 p){ float a=0.5, s=0.0; for(int i=0;i<3;i++){ s+=a*snoise(p); p=p*2.07+vec3(4.1,2.3,7.7); a*=0.5; } return s; }
+vec3 hash3(vec3 p){ p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453123); }
+vec2 worley(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
+  for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){
+    vec3 g=vec3(float(x),float(y),float(z)); vec3 r=g+hash3(i+g)*0.85-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
+  return sqrt(vec2(d1,d2)); }
+vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+`;
+const VS = `varying vec3 vN; varying vec3 vW; varying vec3 vP;
+void main(){ vP = position; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w; }`;
+
+// ---------- Earth ----------
+const earthU = { sunDir: { value: V(1, 0, 0) }, uTime: { value: 0 }, cityAmt: { value: 1 }, season: { value: 0 }, iceBase: { value: 0.83 }, heat: { value: 0 } };
+const earthMat = new THREE.ShaderMaterial({ uniforms: earthU, vertexShader: VS, fragmentShader: NOISE + `
+uniform vec3 sunDir; uniform float uTime, cityAmt, season, iceBase, heat;
+varying vec3 vN; varying vec3 vW; varying vec3 vP;
+void main(){
+  vec3 N=normalize(vN), Vd=normalize(cameraPosition-vW), L=normalize(sunDir); vec3 p=normalize(vP);
+  vec3 wp = p*1.35 + 0.42*vec3(fbm3(p*2.1), fbm3(p*2.1+5.2), fbm3(p*2.1+9.7));
+  float h = fbm(wp+vec3(3.1,1.7,0.2)) + 0.06*snoise(p*11.0);
+  float land = smoothstep(0.03,0.055,h);
+  float coast = 1.0-smoothstep(0.0,0.09,abs(h-0.042));
+  float lat = abs(p.y);
+  float hemi = smoothstep(-0.15,0.15,p.y);              // 1 north, 0 south
+  float sN = mix(-season, season, hemi);                 // >0 = this hemisphere in extreme summer
+  // ocean
+  vec3 deep=lin(vec3(2.,16.,52.)/255.), shallow=lin(vec3(12.,96.,140.)/255.);
+  vec3 ocean = mix(deep, shallow, smoothstep(-0.22,0.04,h)*0.85);
+  // land
+  float n2 = snoise(p*3.1+7.0)*0.5+0.5;
+  vec3 green = mix(lin(vec3(30.,72.,34.)/255.), lin(vec3(78.,110.,48.)/255.), n2);
+  float desert = smoothstep(0.5,0.75, snoise(p*1.9+11.0)*0.5+0.5 + 0.25 - abs(lat-0.32)*1.4);
+  vec3 lc = mix(green, lin(vec3(190.,160.,104.)/255.), desert);
+  lc = mix(lc, lin(vec3(120.,104.,88.)/255.), smoothstep(0.22,0.42,h));
+  lc = mix(lc, lin(vec3(235.,240.,248.)/255.), smoothstep(0.42,0.55,h));
+  vec3 alb = mix(ocean, lc, land);
+  // ice caps (react to the season swing)
+  float iceLat = clamp(iceBase + 0.22*sN, 0.35, 1.2);
+  float ice = smoothstep(iceLat, iceLat+0.05, lat + 0.07*snoise(p*5.0) + land*0.04);
+  alb = mix(alb, lin(vec3(232.,242.,255.)/255.), ice);
+  // heat tint where a hemisphere is in an extreme summer
+  float hot = clamp(sN,0.0,1.0)*heat*(1.0-ice);
+  alb = mix(alb, alb*vec3(2.2,0.95,0.55)+vec3(0.06,0.012,0.0), hot*0.75);
+  // lighting
+  float ndl = dot(N,L);
+  float diff = clamp(ndl*1.05+0.04,0.0,1.0);
+  float term = exp(-pow((ndl-0.05)/0.16,2.0));
+  vec3 sunC = mix(vec3(1.0,0.97,0.92), vec3(1.0,0.55,0.28), term*0.8) * 1.55;
+  vec3 col = alb*diff*sunC;
+  vec3 Hh = normalize(L+Vd);
+  float wet = (1.0-land)*(1.0-ice);
+  col += sunC*wet*(pow(max(dot(N,Hh),0.0),140.0)*1.6 + pow(max(dot(N,Hh),0.0),18.0)*0.06)*smoothstep(0.0,0.12,ndl);
+  // city lights
+  float night = smoothstep(0.08,-0.22,ndl);
+  float cn = smoothstep(0.6,0.97, snoise(p*95.0)*0.5+0.5) * smoothstep(0.45,0.85, snoise(p*9.0+3.0)*0.5+0.5) + 0.25*smoothstep(0.8,1.0, snoise(p*160.0)*0.5+0.5)*smoothstep(0.5,0.8, snoise(p*9.0+3.0)*0.5+0.5);
+  float cities = land*(1.0-ice)*(1.0-smoothstep(0.3,0.5,h))*cn*(0.45+coast)*night*cityAmt*(1.0-smoothstep(0.7,0.9,lat));
+  col += lin(vec3(255.,177.,92.)/255.)*cities*3.2;
+  // atmosphere rim
+  float fres = pow(1.0-max(dot(N,Vd),0.0), 3.6);
+  vec3 atm = mix(lin(vec3(255.,122.,58.)/255.), lin(vec3(90.,168.,255.)/255.), smoothstep(-0.05,0.45,ndl));
+  col += atm*fres*smoothstep(-0.12,0.3,ndl)*0.9;
+  col += lin(vec3(90.,168.,255.)/255.)*0.012*(1.0-night*0.7);
+  gl_FragColor = vec4(col,1.0);
+}` });
+const earthGroup = new THREE.Group();   // tilt lives here
+const earthSpin = new THREE.Group(); earthGroup.add(earthSpin);
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 192, 128), earthMat); earthSpin.add(earth);
+// clouds
+const cloudMat = new THREE.ShaderMaterial({ uniforms: earthU, transparent: true, depthWrite: false, vertexShader: VS, fragmentShader: NOISE + `
+uniform vec3 sunDir; uniform float uTime; varying vec3 vN; varying vec3 vW; varying vec3 vP;
+void main(){ vec3 N=normalize(vN), L=normalize(sunDir); vec3 p=normalize(vP);
+  float d = fbm3(p*vec3(2.4,4.6,2.4)+vec3(uTime*0.012,0.0,0.0)) + 0.35*snoise(p*9.0);
+  float a = smoothstep(0.2,0.62,d)*0.8;
+  float ndl=dot(N,L); float diff=clamp(ndl*1.1+0.05,0.0,1.0);
+  vec3 c = mix(vec3(1.0,0.6,0.35), vec3(1.0), smoothstep(0.0,0.35,ndl))*diff*1.05;
+  gl_FragColor = vec4(c, a*(0.35+0.65*smoothstep(-0.25,0.15,ndl))); }` });
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 160, 100), cloudMat); earthSpin.add(clouds);
+// atmosphere shell (back faces, additive)
+const atmMat = new THREE.ShaderMaterial({ uniforms: earthU, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: VS, fragmentShader: NOISE + `uniform vec3 sunDir; varying vec3 vN; varying vec3 vW; varying vec3 vP;
+void main(){ vec3 N=normalize(vN), Vd=normalize(cameraPosition-vW), L=normalize(sunDir);
+  float k = clamp(-dot(N,Vd)/0.42,0.0,1.0); float g = pow(k,3.2)*(1.0-smoothstep(0.92,1.0,k)*0.0);
+  float ndl = dot(N,L);
+  vec3 c = mix(lin(vec3(255.,110.,50.)/255.), lin(vec3(80.,160.,255.)/255.), smoothstep(-0.1,0.5,ndl));
+  float lit = smoothstep(-0.45,0.25,ndl);
+  gl_FragColor = vec4(c*g*lit*1.05, 1.0); }` });
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.085, 128, 80), atmMat); earthGroup.add(atmo);
+scene.add(earthGroup);
+// axis (beat 4)
+const axisMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 2.2, 3.0), transparent: true });
+const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 3.1, 12), axisMat); earthGroup.add(axis);
+// tidal envelope (beat 3)
+const tideU = { amt: { value: 0 }, uTime: earthU.uTime };
+const tideMat = new THREE.ShaderMaterial({ uniforms: tideU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: VS,
+  fragmentShader: NOISE + `uniform float amt, uTime; varying vec3 vN; varying vec3 vW; varying vec3 vP;
+void main(){ vec3 N=normalize(vN), Vd=normalize(cameraPosition-vW);
+  float f = pow(1.0-abs(dot(N,Vd)), 2.2);
+  float rings = smoothstep(0.82,1.0, sin(length(vP.xz)*38.0 - uTime*4.0))*0.25;
+  vec3 c = lin(vec3(63.,180.,255.)/255.) * (0.025 + f*1.1 + rings*0.6);
+  gl_FragColor = vec4(c*amt, 1.0); }` });
+const tide = new THREE.Mesh(new THREE.SphereGeometry(1.02, 128, 80), tideMat); scene.add(tide);
+
+// ---------- Moon ----------
+const moonU = { sunDir: earthU.sunDir, crack: { value: 0 } };
+const MOON_H = `
+float crater(vec3 q){ vec2 w = worley(q); float r = 0.42; float d = w.x;
+  float bowl = d<r ? -(1.0-(d*d)/(r*r)) : 0.0; float rim = exp(-pow((d-r)/0.07,2.0))*0.45; return bowl+rim; }
+float mh(vec3 p){ return 0.55*crater(p*2.6) + 0.32*crater(p*6.3+4.0) + 0.16*crater(p*15.0+9.0) + 0.08*fbm3(p*12.0); }`;
+const moonMat = new THREE.ShaderMaterial({ uniforms: moonU, vertexShader: VS, fragmentShader: NOISE + MOON_H + `
+uniform vec3 sunDir; uniform float crack; varying vec3 vN; varying vec3 vW; varying vec3 vP;
+void main(){ vec3 p = normalize(vP); vec3 N0 = normalize(vN); vec3 L=normalize(sunDir); vec3 Vd=normalize(cameraPosition-vW);
+  // bump: object-space gradient on the sphere, rotated to world with the normal matrix approximation
+  vec3 t1 = normalize(cross(p, abs(p.y)<0.99?vec3(0,1,0):vec3(1,0,0))); vec3 t2 = cross(p,t1);
+  float e = 0.004; float h0 = mh(p); float hx = mh(normalize(p+t1*e)); float hy = mh(normalize(p+t2*e));
+  vec3 bo = normalize(p - (t1*(hx-h0) + t2*(hy-h0))/e*0.010);
+  vec3 N = normalize(N0 + (bo - p)*1.0);
+  float maria = smoothstep(0.0,0.35, fbm3(p*1.25+vec3(2.0,5.0,1.0)));
+  vec3 alb = mix(lin(vec3(172.,166.,158.)/255.), lin(vec3(88.,86.,84.)/255.), maria);
+  alb *= 0.85 + 0.3*h0;
+  float ndl = dot(N,L);
+  vec3 col = alb * pow(clamp(ndl,0.0,1.0),0.85) * 2.3 + alb*0.012;
+  // glowing cracks before the shatter
+  vec2 cw = worley(p*2.2+1.3); float edge = 1.0-smoothstep(0.0,0.05,cw.y-cw.x);
+  col += vec3(4.0,1.4,0.35)*edge*crack + vec3(1.0,0.35,0.1)*crack*crack*0.25;
+  col += lin(vec3(150.,180.,255.)/255.)*pow(1.0-max(dot(N0,Vd),0.0),4.0)*0.05;
+  gl_FragColor = vec4(col,1.0); }` });
+const MOON_R = 0.27;
+const moon = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 160), moonMat); moon.scale.setScalar(MOON_R); scene.add(moon);
+
+// ---------- shards + dust ----------
+const rng = mulberry(7);
+const NS = 700;
+const shardGeo = new THREE.IcosahedronGeometry(1, 0);
+const shardMat = new THREE.MeshStandardMaterial({ color: 0x8f8a82, roughness: 0.92, metalness: 0, flatShading: true, emissive: new THREE.Color(1.0, 0.36, 0.1), emissiveIntensity: 0 });
+const shards = new THREE.InstancedMesh(shardGeo, shardMat, NS); shards.frustumCulled = false; scene.add(shards);
+const SH = []; for (let i = 0; i < NS; i++) {
+  const d = V(rng() * 2 - 1, rng() * 2 - 1, rng() * 2 - 1).normalize();
+  const r0 = Math.cbrt(lerp(0.05, 1, rng())) * 0.92;
+  const sp = lerp(0.35, 1.9, Math.pow(rng(), 1.6));
+  SH.push({ d, r0, sp, ax: V(rng() - .5, rng() - .5, rng() - .5).normalize(), w: lerp(1, 7, rng()),
+    s: lerp(0.018, 0.075, Math.pow(rng(), 3)), sq: V(lerp(.6, 1.3, rng()), lerp(.4, 1, rng()), lerp(.6, 1.3, rng())) }); }
+const dum = new THREE.Object3D(), q = new THREE.Quaternion();
+function setShards(center, R, tau, glow) {   // tau = seconds since shatter (0 = whole)
+  shards.visible = tau > 0;
+  shardMat.emissiveIntensity = glow;
+  for (let i = 0; i < NS; i++) { const s = SH[i];
+    const dist = s.r0 * R + (1 - Math.exp(-2.2 * tau)) * s.sp * 1.15 + tau * s.sp * 0.12;
+    dum.position.copy(s.d).multiplyScalar(dist).add(center);
+    q.setFromAxisAngle(s.ax, tau * s.w); dum.quaternion.copy(q);
+    dum.scale.copy(s.sq).multiplyScalar(s.s * (R / MOON_R));
+    dum.updateMatrix(); shards.setMatrixAt(i, dum.matrix); }
+  shards.instanceMatrix.needsUpdate = true; }
+const sun = new THREE.DirectionalLight(0xfff3e6, 3.2); scene.add(sun); scene.add(new THREE.AmbientLight(0x223355, 0.25));
+// dust
+const ND = 5000, dPos = new Float32Array(ND * 3), dSeed = new Float32Array(ND * 4);
+for (let i = 0; i < ND; i++) { const d = V(rng() * 2 - 1, rng() * 2 - 1, rng() * 2 - 1).normalize();
+  dSeed.set([d.x, d.y, d.z, rng()], i * 4); }
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3)); dustGeo.setAttribute('seed', new THREE.BufferAttribute(dSeed, 4));
+const dustU = { tau: { value: 0 }, center: { value: V(0, 0, 0) }, R: { value: MOON_R } };
+const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({ uniforms: dustU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec4 seed; uniform float tau; uniform vec3 center; uniform float R; varying float vA;
+  void main(){ float sp = mix(0.4,2.6,seed.w*seed.w); vec3 p = center + seed.xyz*(R*0.9 + (1.0-exp(-2.6*tau))*sp + tau*sp*0.1);
+    vec4 mv = viewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv; gl_PointSize = clamp(mix(1.5,5.0,fract(seed.w*91.7))*(3.0/-mv.z),1.0,8.0);
+    vA = exp(-tau*0.9)*mix(0.4,1.0,fract(seed.w*13.1)); }`,
+  fragmentShader: `varying float vA; void main(){ float d=length(gl_PointCoord-0.5); float a=smoothstep(0.5,0.0,d); gl_FragColor=vec4(vec3(1.0,0.62,0.32)*0.8*a*vA,1.0); }` }));
+dust.frustumCulled = false; scene.add(dust);
+
+// ---------- stars + milky way ----------
+const NST = 9000, sp = new Float32Array(NST * 3), sa = new Float32Array(NST * 2);
+for (let i = 0; i < NST; i++) { const d = V(rng() * 2 - 1, rng() * 2 - 1, rng() * 2 - 1).normalize().multiplyScalar(150);
+  sp.set([d.x, d.y, d.z], i * 3); sa.set([Math.pow(rng(), 7), rng()], i * 2); }
+const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3)); starGeo.setAttribute('m', new THREE.BufferAttribute(sa, 2));
+const starU = { amt: { value: 1 }, uTime: earthU.uTime };
+const stars = new THREE.Points(starGeo, new THREE.ShaderMaterial({ uniforms: starU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec2 m; uniform float uTime, amt; varying vec3 vC;
+  void main(){ gl_Position = projectionMatrix*viewMatrix*vec4(position,1.0); gl_PointSize = mix(1.4,5.5,m.x);
+    float tw = 0.75+0.25*sin(uTime*(1.5+m.y*3.0)+m.y*40.0);
+    vC = mix(vec3(0.75,0.85,1.0), vec3(1.0,0.85,0.7), m.y) * mix(0.25,3.0,m.x) * tw * amt; }`,
+  fragmentShader: `varying vec3 vC; void main(){ float d=length(gl_PointCoord-0.5); gl_FragColor=vec4(vC*smoothstep(0.5,0.0,d),1.0); }` }));
+stars.frustumCulled = false; scene.add(stars);
+const mw = new THREE.Mesh(new THREE.SphereGeometry(160, 64, 32), new THREE.ShaderMaterial({ uniforms: starU, side: THREE.BackSide, depthWrite: false,
+  vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.0); }`,
+  fragmentShader: NOISE + `uniform float amt; varying vec3 vD;
+  void main(){ vec3 d=normalize(vD); float b = exp(-pow(dot(d, normalize(vec3(0.35,0.8,-0.45)))/0.22,2.0));
+    float n = fbm3(d*3.5)*0.5+0.5; float lanes = smoothstep(0.45,0.75, fbm3(d*7.0+3.0)*0.5+0.5);
+    vec3 c = mix(lin(vec3(40.,26.,80.)/255.), lin(vec3(120.,110.,170.)/255.), n) * b * (0.6+0.8*n) * (1.0-lanes*0.6);
+    c += lin(vec3(10.,14.,40.)/255.)*0.5;
+    gl_FragColor = vec4(c*0.55*amt,1.0); }` }));
+scene.add(mw);
+
+// ---------- sprites: sun glare, flash, ghost moon ring ----------
+function radialTex(stops) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(([o, col]) => g.addColorStop(o, col));
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, '#ffffff'], [0.08, '#fff2d0'], [0.25, 'rgba(255,190,120,.45)'], [1, 'rgba(255,120,60,0)']]),
+  blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sunSprite.material.color.setScalar(3); scene.add(sunSprite);
+const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, '#ffffff'], [0.15, '#ffd9a0'], [0.45, 'rgba(255,120,40,.35)'], [1, 'rgba(255,80,20,0)']]),
+  blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true })); scene.add(flash);
+const ringGeo = new THREE.RingGeometry(0.985, 1.0, 128, 1);
+const ghost = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.2, 1.6, 2.2), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+scene.add(ghost);
+const shock = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 1.4, 0.6), transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(shock);
+// orbit rings (beat 5)
+const orbitMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 1.3, 2.0), transparent: true, depthWrite: false });
+const orbit = new THREE.Mesh(new THREE.TorusGeometry(1, 0.0045, 6, 256), orbitMat); scene.add(orbit);
+const orbit2Mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.6, 0.6), transparent: true, depthWrite: false });
+const orbit2 = new THREE.Mesh(new THREE.TorusGeometry(1, 0.0035, 6, 256), orbit2Mat); scene.add(orbit2);
+
+// ---------- post ----------
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+composer.setPixelRatio(1); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.5, 0.82); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const finish = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, flash: { value: 0 }, fade: { value: 1 }, warm: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, flash, fade, warm; varying vec2 vUv;
+  float h(float n){ return fract(sin(n)*43758.5453); }
+  void main(){ vec2 uv=vUv; vec3 c = texture2D(tDiffuse, uv).rgb;
+    vec2 q = (uv-0.5)*vec2(0.5625,1.0); float v = smoothstep(0.78,0.18,length(q)*1.25);
+    c *= mix(0.5,1.0,v);
+    c = mix(c, c*vec3(1.12,0.9,0.82), warm*(1.0-v)*0.9);
+    vec2 px = floor(uv*vec2(1080.0,1920.0)); float g = fract(sin(dot(px+floor(uTime*30.0)*vec2(7.13,3.71), vec2(12.9898,78.233)))*43758.5453);
+    c += (g-0.5)*0.035;
+    c += vec3(1.0,0.86,0.7)*flash;
+    gl_FragColor = vec4(c*fade,1.0); }` });
+composer.addPass(finish);
+
+// ---------- overlay ----------
+const $ = (id) => document.getElementById(id);
+const titleEl = $('title'), capEl = $('cap'), callEl = $('call'), endEl = $('end');
+function setTitle(html, op, y = 250, scale = 1) { titleEl.innerHTML = html; titleEl.style.opacity = op; titleEl.style.top = y + 'px';
+  titleEl.style.transform = `scale(${scale})`; }
+function setCall(html, op, x, y, scale = 1) { callEl.innerHTML = html; callEl.style.opacity = op; callEl.style.left = x + 'px'; callEl.style.top = y + 'px';
+  callEl.style.transform = `translate(-50%,-50%) scale(${scale})`; }
+let lastChunk = -1;
+function setCaption(t) {
+  let ci = -1; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i]; const end = (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].a, c[c.length - 1].b + 0.6) : c[c.length - 1].b + 0.8);
+    if (t >= c[0].a - 0.05 && t < end) ci = i; }
+  if (t > 37.2) ci = -1;
+  if (ci !== lastChunk) { capEl.innerHTML = ci < 0 ? '' : CHUNKS[ci].map(x => `<span>${x.w.replace(/\.\.\.$/, '…')}</span>`).join(''); lastChunk = ci; }
+  if (ci >= 0) CHUNKS[ci].forEach((x, j) => { const s = capEl.children[j]; const on = t >= x.a - 0.03;
+    s.className = on && t < x.b + 0.12 ? 'on' : ''; const k = clamp((t - x.a + 0.03) / 0.12);
+    s.style.opacity = on ? 1 : 0.0; s.style.transform = `scale(${on ? lerp(1.25, 1, easeOut(k)) : 0.9})`; });
+}
+
+// ---------- beats ----------
+const L1 = V(0.55, 0.42, 0.72).normalize(), L2 = V(-0.95, 0.25, -0.75).normalize(), L3 = V(0.85, 0.35, 0.55).normalize(),
+      L4 = V(1, 0.08, 0.25).normalize(), L5 = V(0.75, 0.3, 0.55).normalize(), L6 = V(-1, 0.25, -0.55).normalize();
+const T_CRACK = 1.05, T_SHATTER = 1.62, T_RE = 28.3;
+function hideAll() { [axis, tide, ghost, shock, orbit, orbit2, sunSprite, flash, shards, dust].forEach(o => o.visible = false);
+  moon.visible = true; earthGroup.visible = true; earthGroup.rotation.set(0, 0, 0); earthSpin.rotation.set(0, 0, 0); earthGroup.position.set(0, 0, 0);
+  earthU.cityAmt.value = 1; earthU.season.value = 0; earthU.iceBase.value = 0.83; earthU.heat.value = 0; moonU.crack.value = 0;
+  starU.amt.value = 1; finish.uniforms.flash.value = 0; finish.uniforms.warm.value = 0; finish.uniforms.fade.value = 1;
+  setTitle('', 0); setCall('', 0, 0, 0); endEl.style.opacity = 0; }
+function applyCam(k, shake = 0, t = 0) { camera.position.set(...k[1]); camera.fov = k[3]; camera.updateProjectionMatrix();
+  const lk = V(...k[2]); if (shake) { lk.x += Math.sin(t * 91) * shake; lk.y += Math.sin(t * 77 + 1) * shake; } camera.lookAt(lk); }
+function setSun(L) { earthU.sunDir.value.copy(L); sun.position.copy(L).multiplyScalar(10); }
+
+function beat1(t) {  // HOOK: moon cracks and shatters
+  setSun(L1);
+  const sh = T_SHATTER;
+  const shake = t > sh ? 0.05 * Math.exp(-(t - sh) * 3.2) : 0;
+  applyCam(camPath(t, [[0, [0, 0.88, 3.25], [0.02, 1.86, 0], 38], [4.2, [0.05, 0.95, 2.9], [0.03, 1.86, 0], 36]]), shake, t);
+  earthSpin.rotation.y = 2.2 + t * 0.02;
+  const mc = V(0.05, 1.74, 0.9); moon.position.copy(mc); moon.scale.setScalar(MOON_R);
+  moonU.crack.value = ss(T_CRACK, sh, t) * 1.0;
+  if (t >= sh) { const tau = t - sh; moon.visible = false;
+    setShards(mc, MOON_R, tau, 1.1 * Math.exp(-tau * 2.6)); dust.visible = true; dustU.tau.value = tau; dustU.center.value.copy(mc);
+    flash.visible = true; flash.position.copy(mc); flash.scale.setScalar(lerp(0.4, 1.5, easeOut(tau / 0.4))); flash.material.opacity = Math.exp(-tau * 4.5);
+    shock.visible = true; shock.position.copy(mc); shock.lookAt(camera.position); shock.scale.setScalar(lerp(0.3, 2.4, easeOut(tau / 1.4))); shock.material.opacity = Math.exp(-tau * 2.2) * 0.9;
+    finish.uniforms.flash.value = 0.45 * Math.exp(-tau * 10); }
+  const ty = t < sh ? 1 : 1;
+  setTitle(`<span class="kicker">WHAT IF</span>THE MOON <em>VANISHED?</em>`, ss(0, 0.25, t) * (1 - ss(3.7, 4.1, t)), 250, lerp(1.06, 1, easeOut(t / 0.6)) * ty);
+}
+function beat2(t) {  // night side, city lights
+  setSun(L2); const lt = t - 4.15;
+  applyCam(camPath(lt, [[0, [0.35, 0.55, 5.1], [0, -0.05, 0], 40], [5.1, [-0.25, 0.35, 4.45], [0, -0.02, 0], 40]]));
+  earthSpin.rotation.y = 0.9 + lt * 0.035; earthGroup.rotation.z = 0.25;
+  moon.visible = false; earthU.cityAmt.value = 1.15;
+  starU.amt.value = lerp(1, 1.9, ss(2.0, 4.5, lt));
+  setCall(`<small>NIGHT SKY</small>NO MOONLIGHT`, ss(2.2, 2.6, lt) * (1 - ss(4.7, 5.0, lt)), 540, 420, lerp(1.1, 1, easeOut((lt - 2.2) / 0.3)));
+}
+function beat3(t) {  // tides shrink
+  setSun(L3); const lt = t - 9.2;
+  applyCam(camPath(lt, [[0, [0.2, 0.55, 5.4], [0, 0.55, 0], 44], [7.0, [-0.1, 0.4, 4.9], [0, 0.5, 0], 44]]));
+  earthSpin.rotation.y = 4.0 + lt * 0.05;
+  const mdir = V(0, 1, 0); const mpos = V(0, 2.25, -0.2);
+  moon.visible = true; moon.position.copy(mpos); moon.scale.setScalar(0.2);
+  const gone = ss(11.7, 12.9, t);                    // "Without the Moon's pull"
+  moon.scale.setScalar(0.2 * (1 - gone) + 1e-4); moon.visible = gone < 0.999;
+  ghost.visible = gone > 0.01; ghost.position.copy(mpos); ghost.lookAt(camera.position); ghost.scale.setScalar(0.205); ghost.material.opacity = gone * 0.7 * (0.75 + 0.25 * Math.sin(t * 6));
+  tide.visible = true; const b = lerp(0.42, 0.13, ss(13.8, 15.3, t));
+  tide.scale.set(1.0, 1.0 + b, 1.0); tide.position.set(0, 0, 0); tideU.amt.value = 0.6;
+  const pct = Math.round(lerp(100, 33, ss(13.8, 15.3, t)));
+  setCall(`<small>TIDE SIZE</small>${pct}%`, ss(10.0, 10.4, t) * (1 - ss(15.9, 16.2, t)), 540, 1600, 1);
+}
+function beat4(t) {  // tilt wobble
+  setSun(L4); const lt = t - 16.2;
+  const shake = t > 23.9 ? 0.012 * ss(23.9, 24.5, t) * (1 - ss(26.8, 27.5, t)) : 0;
+  applyCam(camPath(lt, [[0, [-0.7, 0.55, 5.6], [0.1, 0.05, 0], 40], [4.6, [-0.55, 0.45, 4.9], [0.1, 0.05, 0], 40], [11.4, [-0.35, 0.3, 4.3], [0.05, 0.05, 0], 40]]), shake, t);
+  moon.visible = false; axis.visible = true;
+  sunSprite.visible = true; sunSprite.position.set(6, 0.6, 1.2); sunSprite.scale.setScalar(3.2);
+  const wob = ss(21.0, 24.2, t);                     // "Without it ... wobble"
+  const tl = t - 21.0;
+  const tiltDeg = 23.4 + wob * (26 * Math.sin(tl * 2.1) + 12 * Math.sin(tl * 4.7 + 1.0));
+  earthGroup.rotation.z = -THREE.MathUtils.degToRad(tiltDeg);
+  const spin = lt < 5 ? lt * 0.12 : 0.6 + (lt - 5) * lerp(0.12, 2.2, ss(21.0, 22.5, t));
+  earthSpin.rotation.y = 1.0 + spin;
+  const swing = ss(24.9, 25.8, t);                   // "the seasons could swing to extremes"
+  earthU.season.value = swing * Math.sin((t - 24.9) * 3.4) * 1.0; earthU.heat.value = swing; earthU.iceBase.value = 0.83;
+  finish.uniforms.warm.value = swing * 0.8;
+  axisMat.opacity = ss(16.6, 17.4, t);
+  const yrs = wob > 0 ? Math.floor(Math.pow(clamp((t - 21.0) / 6.0), 1.6) * 9_000_000) : 0;
+  setCall(`<small>AXIAL TILT</small>${tiltDeg.toFixed(1)}°`, ss(18.6, 19.0, t) * (1 - ss(27.2, 27.55, t)), 540, 360, 1);
+  setTitle(wob > 0.05 ? `<span class="kicker" style="font-size:56px;letter-spacing:4px;color:#ffd34d">+ ${yrs.toLocaleString('en-US')} YEARS</span>` : '', ss(21.6, 22.0, t) * (1 - ss(27.2, 27.55, t)), 1640, 1);
+}
+function moon5(t) { const th = -1.05 + (t - 27.6) * 0.035; const r = 3.0 + ss(31.9, 34.3, t) * 0.12;
+  return V(r * Math.cos(th), 0, r * Math.sin(th)).applyAxisAngle(V(1, 0, 0), 0.22); }
+function beat5(t) {  // moon returns, drifting away
+  setSun(L5); const lt = t - 27.6;
+  const mp = moon5(t);
+  applyCam(camPath(t, [[27.6, [mp.x - 0.7, mp.y + 0.4, mp.z + 2.7], [mp.x, mp.y, mp.z], 40], [29.3, [mp.x - 0.55, mp.y + 0.32, mp.z + 2.1], [mp.x, mp.y, mp.z], 40],
+    [31.3, [0.0, 2.7, 8.4], [0.55, 0.35, -0.7], 40], [34.35, [-0.2, 2.9, 8.9], [0.55, 0.35, -0.7], 40]]));
+  earthSpin.rotation.y = 2.0 + lt * 0.05;
+  const tau = Math.max(0, T_RE - t) * 1.25;
+  moon.position.copy(mp); moon.scale.setScalar(MOON_R);
+  if (tau > 0) { moon.visible = false; setShards(mp, MOON_R, tau, 0.5); }
+  else { moon.visible = true; const a = t - T_RE; flash.visible = a < 1; flash.position.copy(mp); flash.scale.setScalar(lerp(0.3, 1.6, easeOut(a / 0.4))); flash.material.opacity = Math.exp(-a * 4); }
+  orbit.visible = true; orbit.rotation.set(Math.PI / 2 + 0.22, 0, 0); orbit.scale.setScalar(3.0); orbitMat.opacity = ss(29.4, 30.6, t) * 0.55;
+  orbit2.visible = true; orbit2.rotation.copy(orbit.rotation); orbit2.scale.setScalar(3.0 + ss(31.9, 34.3, t) * 0.12); orbit2Mat.opacity = ss(31.7, 32.2, t) * 0.9;
+  setCall(`<small>EVERY YEAR</small>+3.8 CM`, ss(31.8, 32.2, t), 640, 520, lerp(1.15, 1, easeOut((t - 31.8) / 0.3)));
+  setTitle(`<span class="kicker">THE GOOD NEWS</span>IT'S NOT GOING <em>ANYWHERE</em>`, ss(28.2, 28.6, t) * (1 - ss(31.4, 31.8, t)), 250, 0.92);
+}
+function beat6(t) {  // hero: moon rises over the limb
+  setSun(L6); const lt = t - 34.35;
+  applyCam(camPath(lt, [[0, [0, 0.05, 3.25], [0, 1.3, 0], 22], [5.3, [0.08, 0.02, 3.05], [0.02, 1.27, 0], 21]]));
+  earthSpin.rotation.y = 0.4 + lt * 0.03; earthU.cityAmt.value = 1.2;
+  moon.position.set(0.25, lerp(2.35, 3.05, easeOut(lt / 4.6)), -4.2); moon.scale.setScalar(0.45);
+  sunSprite.visible = true; sunSprite.position.set(-3.4, 1.15, -5.2); sunSprite.scale.setScalar(lerp(1.6, 2.4, ss(0, 5, lt)));
+  setTitle(`LOOK UP <em>TONIGHT.</em>`, ss(34.5, 34.9, t) * (1 - ss(37.0, 37.3, t)), 250, 1);
+  endEl.style.opacity = ss(37.3, 37.7, t); endEl.style.transform = `scale(${lerp(1.12, 1, easeOut((t - 37.3) / 0.35))})`;
+  finish.uniforms.fade.value = 1 - ss(39.1, 39.6, t) * 0.0;
+}
+// cut flashes between beats (short dip, not a fade)
+const CUTS = [4.15, 9.2, 16.2, 27.6, 34.35];
+window.seek = (t) => {
+  hideAll(); earthU.uTime.value = t; finish.uniforms.uTime.value = t;
+  if (t < 4.15) beat1(t); else if (t < 9.2) beat2(t); else if (t < 16.2) beat3(t); else if (t < 27.6) beat4(t); else if (t < 34.35) beat5(t); else beat6(t);
+  for (const c of CUTS) { const d = t - c; if (d >= 0 && d < 0.18) finish.uniforms.flash.value += 0.22 * (1 - d / 0.18); }
+  setCaption(t);
+  composer.render();
+};
+await document.fonts.load('800 40px K'); await document.fonts.load('600 40px K');
+window.seek(0); window.seek(2); window.seek(20);
+window.__ready = true;
+</script></body></html>

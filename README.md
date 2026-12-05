@@ -48,6 +48,9 @@ Approved references define identity/state. Prompts direct what those approved as
 - `roblox-economy-monetization-director` — currencies, sources/sinks, passes, developer products, subscriptions, pricing, purchase funnels, receipt integrity, and policy-aware monetization.
 - Dated platform evidence lives in `docs/ROBLOX_PLATFORM_RESEARCH_2026-09-20.md`; current platform claims should be re-verified before implementation.
 
+### 3D Shorts (code-rendered)
+- `code-3d-shorts-studio` — Story-driven 3D "What if…?" Shorts rendered from Three.js code on the local GPU + ElevenLabs voice/music/SFX; no ChatGPT or image model. Research + 30-day channel plan: `docs/AI_3D_SHORTS_RESEARCH_AND_30DAY_PLAN_2026-12-05.md`.
+
 ### Image
 - `image-art-director` — Premium image concepts and art direction.
 - `visual-qa` — Composition, typography, crop, face integrity and commercial-polish QA.

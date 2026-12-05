@@ -1,3 +1,10 @@
+# 5.2.0 — Code 3D Shorts Studio — 2026-12-05
+
+- Added `code-3d-shorts-studio`: end-to-end pipeline for story-driven 3D vertical shorts rendered from code (Three.js r186, procedural Earth/Moon/shards/stars rigs, seek(t) timeline, word-synced captions, HUD callouts) with ElevenLabs eleven_v4 voice (per-word timings), eleven_music_v2_5 score and text-to-sound SFX, headless-Chrome GPU render (`scripts/render.mjs`) and ffmpeg mix to -14 LUFS (`scripts/mix.sh`). No ChatGPT or image model required.
+- Added `templates/film-template.html` (EP01 "What if the Moon vanished?" — the reference build) and `references/episode-bank.md` (30 What-If topics).
+- Added `docs/AI_3D_SHORTS_RESEARCH_AND_30DAY_PLAN_2026-12-05.md`: Shorts vs long-form RPM evidence, YouTube inauthentic-content policy (Jul 2025, clarified Jul 2026), how top AI animation channels produce, channel strategy and a realistic 30-day plan (service income first, ads after YPP).
+- Routing added to `AGENTS.md` and `README.md`; validator count 33 → 34.
+
 # 5.1.0 — Code animation skill — 2026-11-05
 
 - Vendored `XiaoyeCodes/code-animation-prompts` (commit 103ac7e) as a project skill at `.claude/skills/code-animation-prompts/` (341 style prompts, 196 reference stills, picker, `styles.py`, `render_video.py`). Demo `.mp4` files omitted to keep the repo small; upstream free-share license kept as `UPSTREAM_LICENSE.md`.
