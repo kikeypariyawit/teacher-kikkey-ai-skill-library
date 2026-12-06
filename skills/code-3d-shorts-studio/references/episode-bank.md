@@ -11,7 +11,7 @@ Mark each as ✅ when published; check facts before scripting.
 8. All polar ice melted
 9. A 1 km asteroid hit the Gulf of Thailand
 10. Earth had two moons
-11. A supervolcano erupted
+11. ✅ Yellowstone supervolcano erupted (EP03) — USGS 1 in 730,000/yr, not overdue, ≈1 m ash nearby (Mastin 2014)
 12. ✅ A tennis-ball-sized black hole appeared on Earth (EP02) — 3.8 Earth masses, ≈8 min free-fall, lensed disk
 13. Oxygen vanished for 5 seconds
 14. Earth shrank to half its size
@@ -35,3 +35,4 @@ Mark each as ✅ when published; check facts before scripting.
 Reusable rigs: film-template.html (EP01) — Earth (+season/ice/heat/city uniforms), Moon (+crack), shards, dust, tide envelope, axis, orbit rings, sun sprite, stars/milky way.
 
 blackhole-lens-template.html (EP02) — ray-marched Schwarzschild lens pass over the rendered scene (+ Doppler accretion disk, mirrored secondary images), Earth collapse (vertex funnel + glowing worley fractures), CPU spiral debris, tennis ball (parametric seam), foreground pass for objects in front of the hole.
+landscape-eruption-template.html (EP03) — NATURE look: CPU fbm heightfield with caldera/lake, instanced pines, GPU billboard puff systems (steam, eruption column + umbrella, pyroclastic ring, lava jets, ash fall, geyser), lightning, procedural town with rising ash, real globe from NASA Blue Marble (assets/nasa via unpkg three-globe mirror) with a jet-stream ash plume.

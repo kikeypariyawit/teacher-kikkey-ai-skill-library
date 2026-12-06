@@ -1,3 +1,9 @@
+# 5.2.2 — code-3d-shorts-studio 1.2.0 — 2026-12-06
+
+- EP03 Yellowstone build added as `templates/landscape-eruption-template.html` (nature/landscape look, GPU billboard particle systems, real NASA globe).
+- `scripts/airdrop.swift` (AirDrop panel for delivery to the phone) and multi-file `scripts/drive_upload.mjs`.
+- SKILL.md gotchas: world scale for landscapes, puff alpha/glow budgets, real-geography texture source and sphere mapping, delivery routes.
+
 # 5.2.1 — code-3d-shorts-studio 1.1.0 — 2026-12-06
 
 - EP02 "tennis-ball black hole" build added as `templates/blackhole-lens-template.html`: screen-space ray-marched Schwarzschild lens with Doppler-beamed accretion disk, Earth-collapse rig, spiral debris, foreground pass.
