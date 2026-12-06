@@ -22,7 +22,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('console', m => console.log('[page]', m.text()));
 page.on('pageerror', e => console.log('[pageerror]', e.message));
-await page.goto(`http://127.0.0.1:8777/${ep}/film.html`);
+await page.goto(`http://127.0.0.1:8777/${ep}/film.html${process.env.Q || ""}`);
 await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
 
 try {

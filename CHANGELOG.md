@@ -1,3 +1,9 @@
+# 5.2.1 — code-3d-shorts-studio 1.1.0 — 2026-12-06
+
+- EP02 "tennis-ball black hole" build added as `templates/blackhole-lens-template.html`: screen-space ray-marched Schwarzschild lens with Doppler-beamed accretion disk, Earth-collapse rig, spiral debris, foreground pass.
+- New `scripts/mix.py` (any number of SFX, two-pass loudnorm), shared `scripts/lib/glsl.js`, `render.mjs` query flags (`Q=?debug`), `drive_upload.mjs` (Drive upload through a separate signed-in Chrome window).
+- SKILL.md: per-episode look rule and a "Gotchas learned" section (ShaderPass uniform cloning, off-screen lens sampling, shadow-size rule, additive-dust saturation, music time-outs, no Desktop saves).
+
 # 5.2.0 — Code 3D Shorts Studio — 2026-12-05
 
 - Added `code-3d-shorts-studio`: end-to-end pipeline for story-driven 3D vertical shorts rendered from code (Three.js r186, procedural Earth/Moon/shards/stars rigs, seek(t) timeline, word-synced captions, HUD callouts) with ElevenLabs eleven_v4 voice (per-word timings), eleven_music_v2_5 score and text-to-sound SFX, headless-Chrome GPU render (`scripts/render.mjs`) and ffmpeg mix to -14 LUFS (`scripts/mix.sh`). No ChatGPT or image model required.

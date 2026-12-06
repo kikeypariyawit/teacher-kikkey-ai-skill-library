@@ -12,7 +12,7 @@ Mark each as ✅ when published; check facts before scripting.
 9. A 1 km asteroid hit the Gulf of Thailand
 10. Earth had two moons
 11. A supervolcano erupted
-12. A tennis-ball-sized black hole
+12. ✅ A tennis-ball-sized black hole appeared on Earth (EP02) — 3.8 Earth masses, ≈8 min free-fall, lensed disk
 13. Oxygen vanished for 5 seconds
 14. Earth shrank to half its size
 15. Mars had oceans again
@@ -32,4 +32,6 @@ Mark each as ✅ when published; check facts before scripting.
 29. A rogue planet flew through
 30. The Sun became a red dwarf
 
-Reusable rigs in the template: Earth (+season/ice/heat/city uniforms), Moon (+crack), shards, dust, tide envelope, axis, orbit rings, sun sprite, stars/milky way.
+Reusable rigs: film-template.html (EP01) — Earth (+season/ice/heat/city uniforms), Moon (+crack), shards, dust, tide envelope, axis, orbit rings, sun sprite, stars/milky way.
+
+blackhole-lens-template.html (EP02) — ray-marched Schwarzschild lens pass over the rendered scene (+ Doppler accretion disk, mirrored secondary images), Earth collapse (vertex funnel + glowing worley fractures), CPU spiral debris, tennis ball (parametric seam), foreground pass for objects in front of the hole.
