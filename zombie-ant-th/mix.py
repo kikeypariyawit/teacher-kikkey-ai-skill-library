@@ -42,8 +42,14 @@ def activity(kinds, k=0.9, smooth=0.03):
         a[i0:i1] += env; pw[i0:i1] += env * e.get('pan', 0)
     pan = np.where(a > 1e-6, pw / np.maximum(a, 1e-6), 0)
     level = 1 - np.exp(-a * k)
-    ker = np.ones(int(smooth * SR)); ker /= ker.size
-    return np.convolve(level, ker, 'same'), np.convolve(pan, ker, 'same')
+    return movavg(level, int(smooth * SR)), movavg(pan, int(smooth * SR))
+
+
+def movavg(x, n):               # centred running mean (fast: cumulative sum instead of a long convolution)
+    if n < 2: return x
+    c = np.concatenate([[0.0], np.cumsum(x)]); h = n // 2
+    i0 = np.clip(np.arange(len(x)) - h, 0, len(x)); i1 = np.clip(np.arange(len(x)) - h + n, 0, len(x))
+    return (c[i1] - c[i0]) / n
 
 
 def scratch(lo, hi, grain_hz, depth, seed):
