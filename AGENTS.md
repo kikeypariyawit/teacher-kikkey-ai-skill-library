@@ -30,7 +30,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Final campaign audit → `bev-campaign-qa`
 
 ### Social
-- Viral concept / hooks / retention → `social-viral-strategist`
+- Viral concept / hooks / retention / cinematic AI-short formula → `social-viral-strategist`
 - Finished social caption → `caption-conversion-writer`
 
 ### AI Drama
@@ -46,6 +46,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Staging / cinematic language / lighting / blocking / camera intent → `cinematic-director`
 - Per-shot model choice / still-first vs motion route / quality-cost-risk allocation → `ai-video-model-router`
 - Veo/Flow-style shots / start-end frames / generation prompts → `veo-shot-planner`
+- START/MIDDLE/END or multi-keyframe timelines, segment chaining (ต่อท่อน), loops, parallax camera paths, cut points/handles → `keyframe-sequence-director` (feeds `veo-shot-planner`; stills via `chatgpt-image-director`)
 - Cross-shot / cross-episode state → `continuity-supervisor`
 - Episode audit → `episode-qa`
 
@@ -61,6 +62,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 
 ### Image
 - Concept + prompt + art direction → `image-art-director`
+- ChatGPT Images / GPT-Image execution, masters, edit passes, keyframe stills, ภาพมีมิติ → `chatgpt-image-director`
 - Final visual audit → `visual-qa`
 
 ### Products / Business

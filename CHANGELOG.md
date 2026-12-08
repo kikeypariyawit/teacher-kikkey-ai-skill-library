@@ -1,3 +1,11 @@
+# 5.2.0 — ChatGPT image direction, keyframe sequences, viral formula — 2026-12-09
+
+- Added `chatgpt-image-director`: ChatGPT Images / GPT-Image prompt anatomy, numbered reference roles, one-change edit passes, cinematic depth and light, START/MIDDLE/END keyframe-pack recipes, storyboard-grid-to-frames method, still QA and repair map.
+- Added `keyframe-sequence-director`: frame-mode logic (start, start+end, start/middle/end, multi-keyframe, soft keyframes, loop, segment chain), parallax camera-path library, edit-ready design (handles, cut on action, match cuts, J/L bridges), timed prompt segments and re-anchoring.
+- Upgraded `social-viral-strategist` to 2.0.0 with the cinematic AI-short formula (hook frame, 7-part structure, loops, signature identity, anti-slop rules).
+- Added dated evidence in `docs/AI_PRODUCTION_RESEARCH_2026-12-09.md` (ChatGPT Images 2.5, GPT-Image-2.6 guide, Kling 4.0 keyframes, Seedance 2.5 frame modes, retention data).
+- Routing updates in `AGENTS.md`, `README.md`, `veo-shot-planner` frame table and `image-art-director` handoff; smoke tests 9–11; validator expects 35 skills.
+
 # 5.1.0 — Code animation skill — 2026-11-05
 
 - Vendored `XiaoyeCodes/code-animation-prompts` (commit 103ac7e) as a project skill at `.claude/skills/code-animation-prompts/` (341 style prompts, 196 reference stills, picker, `styles.py`, `render_video.py`). Demo `.mp4` files omitted to keep the repo small; upstream free-share license kept as `UPSTREAM_LICENSE.md`.

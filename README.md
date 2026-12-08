@@ -40,6 +40,7 @@ Approved references define identity/state. Prompts direct what those approved as
 - `cinematic-director` — Blocking, camera, lighting, location staging, reveal strategy and visual language.
 - `ai-video-model-router` — Per-shot still/video model routing, evidence status, cost-quality-risk allocation and fallbacks.
 - `veo-shot-planner` — Start/end-frame strategy, shot engineering and ready-to-paste motion prompt packs after routing.
+- `keyframe-sequence-director` — START/MIDDLE/END and multi-keyframe timelines, parallax camera paths, segment chaining, loops, cut points and edit handles.
 - `continuity-supervisor` — Cross-shot/cross-episode character, wardrobe, prop, location and story-state continuity.
 - `episode-qa` — Pre-generation and post-generation episode QA and repair.
 
@@ -50,6 +51,7 @@ Approved references define identity/state. Prompts direct what those approved as
 
 ### Image
 - `image-art-director` — Premium image concepts and art direction.
+- `chatgpt-image-director` — ChatGPT Images / GPT-Image execution: numbered reference roles, labeled prompts, one-change edit passes, cinematic depth, START/MIDDLE/END keyframe stills.
 - `visual-qa` — Composition, typography, crop, face integrity and commercial-polish QA.
 
 ### Products / Business

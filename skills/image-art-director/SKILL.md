@@ -42,6 +42,7 @@ Use for Campaign images, posters, editorial visuals, character stills, product v
 - Typography zone
 - Locked elements
 - Primary generation/edit prompt
+- Handoff to `chatgpt-image-director` when the image will be made or edited in ChatGPT Images / GPT-Image
 
 ## Final QA
 
