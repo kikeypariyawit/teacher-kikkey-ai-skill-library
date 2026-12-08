@@ -209,8 +209,31 @@ gate *= 1 - ramp(46.35, P0 - 0.05, 0.12) * 0.92                 # and a breath b
 music *= gate[:, None]
 music *= (np.clip((FILM - tt) / 2.2, 0, 1) ** 1.3)[:, None]
 
+# ---------------- voice: Thai narration (voice/lines.json), music and effects duck under it ----------------
+import subprocess
+def load_audio(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+vo = np.zeros(N); VL = os.path.join(HERE, 'voice', 'lines.json')
+if os.path.exists(VL):
+    for L in json.load(open(VL))['lines']:
+        f = os.path.join(HERE, 'voice', L['file'])
+        if not os.path.exists(f): print('voice line missing, skipped:', L['file']); continue
+        x = load_audio(f)
+        if 'cut' in L:                                            # shorten a pause inside the line
+            a, b = (int(v * SR) for v in L['cut']); x = np.concatenate([x[:a], x[b:]])
+        nz = np.flatnonzero(np.abs(x) > 0.01)
+        if len(nz): x = x[max(0, nz[0] - int(0.03 * SR)):nz[-1] + int(0.12 * SR)]   # trim the silence around it
+        fade = min(len(x), int(0.02 * SR)); x[:fade] *= np.linspace(0, 1, fade); x[-fade:] *= np.linspace(1, 0, fade)
+        i = int(L['t'] * SR); n = min(len(x), N - i)
+        if n > 0: vo[i:i + n] += x[:n]
+    vo = compress(vo, thr=0.12, ratio=3.5)
+    if rms(vo[vo != 0]) > 0: vo *= 0.16 / rms(vo[np.abs(vo) > 0.005])
+    duck = 1 - 0.55 * np.clip(movavg((np.abs(vo) > 0.005).astype(float), int(0.25 * SR)) * 3, 0, 1)
+    music *= duck[:, None]; fx *= duck[:, None]
+
 # ---------------- master ----------------
-mix = music * 1.5 + fx
+mix = music * 1.5 + fx + np.stack([vo, vo], 1)
 mix = np.stack([compress(mix[:, 0], thr=0.3, ratio=2.5), compress(mix[:, 1], thr=0.3, ratio=2.5)], 1)
 ceil = min(0.9, rms(mix) * 10 ** (11 / 20))
 mix = np.stack([limit(mix[:, 0], ceil=ceil), limit(mix[:, 1], ceil=ceil)], 1)
