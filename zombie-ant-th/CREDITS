@@ -1,6 +1,6 @@
 มดซอมบี้ (Zombie Ant) — a 54.5 s Thai science short in the Colored-Pencil Science Illustration style
 
-No AI-generated images, no stock footage, no outside pictures or 3D models: the forest, soil cutaway, ants, the ant section,
+No AI-generated images (the narration is AI text-to-speech, see VOICE), no stock footage, no outside pictures or 3D models: the forest, soil cutaway, ants, the ant section,
 hyphae, sapling, leaf, fungal stalk and spores, the colored-pencil rendering, paper, labels, subtitles and title are made by
 the code in this folder.
 
@@ -20,6 +20,11 @@ MUSIC (original score, written in mix.py; samples played by the library's core/a
   (out/instruments.txt is the sampler's own credit list for the instruments used)
 Ambience (wind, cicadas, birds, earth tone), pencil foley, ant-foot ticks, the lens tock, the bite and the spore ticks are
 synthesised by mix.py with the library's core/audio/sfx.py.
+
+VOICE (Thai narration, 11 lines; script and timings in voice/lines.json)
+- Generated with ElevenLabs text-to-speech (model eleven_v4), voice "Thanid - Thai Narrator" from the ElevenLabs Voice Library.
+  Use is under the ElevenLabs Terms of Service and the plan of the account that generated it. The MP3s (voice/v01–v11.mp3)
+  are kept out of git; mix.py skips any that are missing.
 
 FACTS
 - See FACTS.md: the source behind every on-screen claim (Hughes et al. 2011, BMC Ecology; Fredericksen et al. 2017, PNAS;

@@ -3,6 +3,7 @@
 #   sh build.sh                  events, picture, score + foley mix, master, subtitles (.srt), readcheck, poster
 #   WORKERS=3 sh build.sh        render workers (default 3)
 #   READSTEP=0.2 sh build.sh     coarser, faster legibility check (default 0.04 s)
+# Narration: the ElevenLabs MP3s named in voice/lines.json go in voice/ (not in git); without them the film builds with no voice.
 # Needs the Lemo-Opuscar library (LIB) with its core tools and python venv, and the VCSL + VSCO 2 CE sample libraries:
 #   sh "$LIB/tools/fetch.sh" instruments vcsl; sh "$LIB/tools/fetch.sh" instruments vsco2ce
 # Without a GPU (Linux cloud machines) run with LEMO_ANGLE=swiftshader: about 4 s a frame per worker.
