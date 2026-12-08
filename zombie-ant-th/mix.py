@@ -91,10 +91,11 @@ crk = np.zeros(N); r = np.random.default_rng(9)
 for i in np.nonzero(r.random(N) < 80 / SR)[0]: crk[i] = r.uniform(0.3, 1.0) * r.choice([-1, 1])
 crk = hp(crk, 3500, 2)
 fx += pan_st(crk * lv, pn * 0.8) * 0.2
+quiet_ = np.clip((tt > 29.0) & (tt < 31.3), 0, 1)
 # ant feet on the trail: tiny high ticks while the column is in frame
 tick = np.zeros(N); r = np.random.default_rng(21)
 for i in np.nonzero(r.random(N) < 34 / SR)[0]: tick[i] = r.uniform(0.2, 1.0)
-tick = hp(tick, 5200, 2) * (ramp(5.6, T_IN, 1.0) + ramp(T_OUT - 0.3, QUIET0, 0.6) + 0.8 * ramp(42.5, shot['S8'] + 1.5, 1.0))
+tick = hp(tick, 5200, 2) * (1 - quiet_) * (ramp(5.6, T_IN, 1.0) + ramp(T_OUT - 0.3, QUIET0, 0.6) + 0.8 * ramp(42.5, shot['S8'] + 1.5, 1.0))
 fx += np.stack([tick, np.roll(tick, 331)], 1) * 0.05
 for e in EV:
     p = e.get('pan', 0) * 0.6
@@ -127,10 +128,10 @@ forest = wind * 0.03 + cic * 0.016 + birds * 0.010
 inside = ramp(T_IN, T_OUT - 0.5, 0.5)                    # J-cut: the forest is back under the magnifier-out
 quiet = ramp(QUIET0, BITE + 0.2, 0.3)
 close = ramp(QUIET0, shot['S8'], 0.6) * (1 - quiet)       # leaf / stalk / spores: the forest a little further away
-amt = np.clip(1 - inside - 0.85 * quiet - 0.3 * close, 0, 1)
+amt = np.clip(1 - inside - 0.97 * quiet - 0.3 * close, 0, 1)
 earth = lp(np.cumsum(rng.standard_normal(N)) * 0.002, 160, 2); earth -= lp(earth, 30, 1)
 earth = earth / (np.abs(earth).max() + 1e-9) * 0.05 * inside
-amb = forest * amt + lp(forest, 320, 2) * inside * 0.7 + earth + hp(wind, 2500) * 0.02 * quiet
+amb = forest * amt + lp(forest, 320, 2) * inside * 0.7 + earth + hp(wind, 2500) * 0.006 * quiet
 amb *= np.clip(tt / 0.4, 0, 1)
 fx += np.stack([amb, np.roll(amb, 613)], 1)
 
@@ -174,7 +175,7 @@ for bar in (9, 10, 11):
     off = (bar - 9) * 2
     for i in range(n):
         p = climb[(i // (2 if step < 0.5 else 1) + off) % len(climb)] + (12 if bar == 11 and i > n // 2 else 0)
-        ev.append((B(bar, i * step), 'marimba', min(p, 93), 0.25, 0.24 + 0.08 * (bar - 9) + 0.05 * (i % 4 == 0), 0.25 - 0.05 * (i % 3), 0.5))
+        ev.append((B(bar, i * step), 'marimba', min(p, 93), 0.25, 0.24 + 0.13 * (bar - 9) + 0.06 * (i % 4 == 0), 0.25 - 0.05 * (i % 3), 0.5))
 for i, p in enumerate([40, 43, 45, 47, 50, 52, 55, 57, 59, 62]):
     if B(9) + i * BEAT < QUIET0 - 0.1: ev.append((B(9) + i * BEAT, 'contrabass_pizz', min(p, 59), 0.5, 0.45 + 0.03 * i, 0.0, 0.8))
 for t, p, d in [(B(10), 71, 1.2), (B(10, 2), 74, 1.2), (B(11), 76, 1.4)]: ev.append((t, 'clarinet', p, d, 0.32, 0.15, 0.5))
@@ -209,7 +210,7 @@ music *= gate[:, None]
 music *= (np.clip((FILM - tt) / 2.2, 0, 1) ** 1.3)[:, None]
 
 # ---------------- master ----------------
-mix = music * 0.85 + fx
+mix = music * 1.5 + fx
 mix = np.stack([compress(mix[:, 0], thr=0.3, ratio=2.5), compress(mix[:, 1], thr=0.3, ratio=2.5)], 1)
 ceil = min(0.9, rms(mix) * 10 ** (11 / 20))
 mix = np.stack([limit(mix[:, 0], ceil=ceil), limit(mix[:, 1], ceil=ceil)], 1)
