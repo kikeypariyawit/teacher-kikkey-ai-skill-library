@@ -55,8 +55,9 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Full commercial-game system pass → retention director as lead, economy director only when purchase/economy scope is relevant
 - Current Roblox platform claims → verify official Creator Hub; use dated research notes rather than silently hard-coding volatile limits
 
-### Code animation (vendored project skill)
+### Code animation (vendored project skills)
 - Code-rendered motion graphics / animated title cards / HTML-to-MP4 in a chosen style → `code-animation-prompts` (in `.claude/skills/`; free-share license, never resell). BEV and ghost-series style picks + Openjutsu notes: `docs/CODE_ANIMATION_AND_OPENJUTSU_GUIDE.md`
+- Full code-made short film (story, narration, original score, mix, 30–60 min) in a named Lemo-Opuscar style → `lemo-opuscar` (in `.claude/skills/`; docs CC BY-NC 4.0, films made with it may be commercial; never resell the skill/docs). Needs Node 20+, ffmpeg 7+, Python 3.11+. Guide: `docs/LEMO_OPUSCAR_GUIDE.md`
 - Never face/body-swap real children from BEV footage; character swaps only for approved fictional characters or consenting adults.
 
 ### Image
