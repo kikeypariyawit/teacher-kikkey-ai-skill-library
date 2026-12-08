@@ -1,0 +1,26 @@
+มดซอมบี้ (Zombie Ant) — a 54.5 s Thai science short in the Colored-Pencil Science Illustration style
+
+No AI-generated images, no stock footage, no outside pictures or 3D models: the forest, soil cutaway, ants, the ant section,
+hyphae, sapling, leaf, fungal stalk and spores, the colored-pencil rendering, paper, labels, subtitles and title are made by
+the code in this folder.
+
+STYLE AND ENGINE
+- Style: Colored-Pencil Science Illustration, from Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar
+- The pencil engine in src/ (G-buffer passes, hatching post shader, magnifier, overlay pencil lines, stroke-by-stroke lettering)
+  is adapted from that style's demo code, MIT License (https://opensource.org/license/mit). Changed for this film: anchors for
+  moving and turning objects, per-view time shift, growth along a stalk, a 64-entry focus table, Thai grapheme clusters.
+- The render, events, readcheck and mux tools and the sampler come from the same library (core/), MIT License.
+
+FONT (SIL Open Font License 1.1; licence text in fonts/OFL.txt)
+- Mali — The Mali Project Authors (Cadson Demak), https://github.com/cadsondemak/Mali (Mali-Medium.ttf; glyph skeletons for the hand lettering in glyphs.json)
+
+MUSIC (original score, written in mix.py; samples played by the library's core/audio/sampler.py)
+- clarinet, contrabass_pizz, cellos: VS Chamber Orchestra: Community Edition (Versilian Studios), CC0 1.0
+- harp, glockenspiel, vibraphone_bowed, marimba, mbira: Versilian Community Sample Library (Versilian Studios), CC0 1.0
+  (out/instruments.txt is the sampler's own credit list for the instruments used)
+Ambience (wind, cicadas, birds, earth tone), pencil foley, ant-foot ticks, the lens tock, the bite and the spore ticks are
+synthesised by mix.py with the library's core/audio/sfx.py.
+
+FACTS
+- See FACTS.md: the source behind every on-screen claim (Hughes et al. 2011, BMC Ecology; Fredericksen et al. 2017, PNAS;
+  Penn State; National Geographic; Britannica; Wikipedia), and what the film deliberately does not claim.
