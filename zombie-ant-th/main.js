@@ -1027,7 +1027,7 @@ function buildLabels() {
   // shot 5: noon
   LAB.push({ t0: TL.sun, t1: TL.stalk[0] - 0.5, draw(t) { drawSun(t); return null; } });
   EVX.push({ t: TL.sun, type: 'color', d: 1.3, at: () => [1660, 0] });
-  addTag({ id: 'noon', text: L.noon, at: () => [1560, 300], t0: TL.noonTag, t1: TL.bite - 0.1, size: 44, seed: 171, align: 'right' });
+  addTag({ id: 'noon', text: L.noon, at: () => [1560, 300], t0: TL.noonTag, t1: TL.bite + 0.7, size: 44, seed: 171, align: 'right' });
   // shot 7: the grain we follow
   LAB.push({
     t0: TL.spores[0], t1: TL.victim + 0.6, draw(t) {
