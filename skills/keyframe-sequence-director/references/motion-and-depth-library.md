@@ -12,6 +12,7 @@ Depth on screen comes from **things at different distances moving at different s
 | Low-angle rise | START low wide · END low medium | Ceiling/sky enters | Power, menace |
 | Rack focus | START sharp foreground object · END sharp background face | Focus shift between planes | Clue → reaction |
 | Through-frame push | START outside window/door · END inside room | Passing through an opening | Entering a world, voyeur horror |
+| Layer parallax (2.5D) | One still split into depth layers (e.g. Nano Banana 3 layer split or depth map); animate layers at different speeds in the edit | True parallax without a video generation | Hook shots, inserts, bridges, budget shots |
 | Whip pan (edit join) | END of clip A blurred right · START of clip B blurred from left | Motion blur hides seam | Fast transitions, comedy timing |
 
 ## Speed words

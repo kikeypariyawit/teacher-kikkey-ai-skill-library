@@ -51,7 +51,7 @@ Approved references define identity/state. Prompts direct what those approved as
 
 ### Image
 - `image-art-director` — Premium image concepts and art direction.
-- `chatgpt-image-director` — ChatGPT Images / GPT-Image execution: numbered reference roles, labeled prompts, one-change edit passes, cinematic depth, START/MIDDLE/END keyframe stills.
+- `chatgpt-image-director` — ChatGPT Images / GPT-Image / Nano Banana 3 execution (NB3 adapter: layers, alpha cutouts, depth maps, layer parallax): numbered reference roles, labeled prompts, one-change edit passes, cinematic depth, START/MIDDLE/END keyframe stills.
 - `visual-qa` — Composition, typography, crop, face integrity and commercial-polish QA.
 
 ### Products / Business

@@ -62,7 +62,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 
 ### Image
 - Concept + prompt + art direction → `image-art-director`
-- ChatGPT Images / GPT-Image execution, masters, edit passes, keyframe stills, ภาพมีมิติ → `chatgpt-image-director`
+- ChatGPT Images / GPT-Image / Nano Banana 3 execution, masters, edit passes, keyframe stills, layers/cutouts, ภาพมีมิติ → `chatgpt-image-director`
 - Final visual audit → `visual-qa`
 
 ### Products / Business

@@ -1,7 +1,7 @@
 ---
 name: keyframe-sequence-director
 description: Plan START / MIDDLE / END and multi-keyframe timelines for AI video so clips feel cinematic, three-dimensional and easy to edit — keyframe density, camera paths that create parallax, segment chaining (ช่วงต่อท่อน), loop frames, cut points and edit handles, with timed prompt segments per keyframe. Thai triggers - start frame, middle frame, end frame, คีย์เฟรม, หลายเฟรม, ต่อท่อน, ภาพมีมิติ, ตัดต่อง่าย, ช็อตต่อเนื่อง.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # keyframe-sequence-director

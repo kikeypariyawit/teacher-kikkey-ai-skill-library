@@ -1,3 +1,9 @@
+# 5.3.0 — Nano Banana 3 support — 2026-12-09
+
+- `chatgpt-image-director` 1.1.0: surface choice (ChatGPT vs Nano Banana 3) and new `references/nano-banana-3-adapter.md` (layers, alpha cutouts, spot edits, depth maps, 8K, 14 references, known weaknesses and counters, NB3 prompt formula, keyframe workflow, layer-parallax recipe, cost rule).
+- `keyframe-sequence-director` 1.1.0: layer-parallax (2.5D) move and Google Flow + NB3 row in the tool snapshot.
+- Research note §6 with graded NB3 sources; AGENTS/README routing; smoke test 12.
+
 # 5.2.0 — ChatGPT image direction, keyframe sequences, viral formula — 2026-12-09
 
 - Added `chatgpt-image-director`: ChatGPT Images / GPT-Image prompt anatomy, numbered reference roles, one-change edit passes, cinematic depth and light, START/MIDDLE/END keyframe-pack recipes, storyboard-grid-to-frames method, still QA and repair map.

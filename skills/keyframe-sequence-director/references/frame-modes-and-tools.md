@@ -21,6 +21,7 @@ The **mode logic** below is stable. The **tool table** is a dated snapshot (2026
 | Kling 4.0 | Up to 10 keyframes (first, last, up to 8 middle), native 3–30 s, timed prompt segments; Omni Reference for identity | Kling official blog — vendor claim |
 | Seedance 2.5 (via Runware API) | First frame, or first + last (two max); last-only rejected; frames cannot be mixed with reference images in that mode; up to 30 reference stills can be read in order as soft keyframes | Runware docs — provider documentation |
 | Veo 3.1 | First/last-frame and reference images in supported variants (Lite differs) | Google docs, recorded 2026-09-22 |
+| Google Flow + Nano Banana 3 stills | NB3 frames can be passed to Flow's video model first/last-frame slots in one surface (reported at NB3 launch 2026-12-08) | Press reports — verify in Flow |
 | Seedance 2.0 / 2.0 Mini, MiniMax H3, Wan 3.0 (Lumina Canvas) | Depends on the canvas node; check the node's inputs | Project-tested only |
 
 Interfaces differ: a consumer app, Lumina Canvas, Dreamina and an API can expose different modes for the same model family. Record the exact surface.

@@ -1,14 +1,14 @@
 ---
 name: chatgpt-image-director
-description: Direct ChatGPT Images (and the GPT-Image API) like a cinematographer — reference-role binding, structured prompts, one-change edit passes, character/location masters, cinematic depth composition, and START / MIDDLE / END keyframe packs ready for image-to-video. Thai triggers - เจนภาพ ChatGPT, พรอมต์ภาพ, ภาพซีเนมาติก, start frame, end frame, คีย์เฟรม, ภาพมีมิติ, แก้ภาพ.
-version: 1.0.0
+description: Direct ChatGPT Images, the GPT-Image API and Google Nano Banana 3 (Gemini image) like a cinematographer — reference-role binding, structured prompts, one-change edit passes, character/location masters, cinematic depth composition, and START / MIDDLE / END keyframe packs ready for image-to-video. adds NB3 layers, transparent cutouts, depth maps and layer parallax. Thai triggers - เจนภาพ ChatGPT, นาโนบานาน่า, Nano Banana 3, Gemini เจนภาพ, แยกเลเยอร์, พรอมต์ภาพ, ภาพซีเนมาติก, start frame, end frame, คีย์เฟรม, ภาพมีมิติ, แก้ภาพ.
+version: 1.1.0
 ---
 
 # chatgpt-image-director
 
 ## Purpose
 
-Turn ChatGPT Images into a controlled production camera instead of a slot machine. This skill owns **how a still is written, generated, edited and accepted inside ChatGPT / GPT-Image**: prompt anatomy, reference-image roles, the edit loop, aspect/size choice, text rendering, photoreal anti-AI-look rules, cinematic depth composition, and the stills that feed image-to-video (start, middle and end frames).
+Turn ChatGPT Images and Nano Banana 3 into a controlled production camera instead of a slot machine. This skill owns **how a still is written, generated, edited and accepted inside ChatGPT / GPT-Image**: prompt anatomy, reference-image roles, the edit loop, aspect/size choice, text rendering, photoreal anti-AI-look rules, cinematic depth composition, and the stills that feed image-to-video (start, middle and end frames).
 
 Core principle:
 
@@ -22,6 +22,7 @@ Core principle:
 - making a still look cinematic, deep and three-dimensional (ภาพมีมิติ) instead of flat
 - repairing drift, wrong text, extra fingers, plastic skin, flat light or a broken edit
 - turning a rough sketch (@Sketch) or a storyboard grid into finished frames
+- working in Nano Banana 3 (Gemini app, Google Flow, AI Studio, Gemini API): layer splits, transparent cutouts, spot edits, depth maps, 8K hero stills
 
 Do not use for brand/campaign concept strategy alone (`image-art-director` owns the concept) or for deciding which video model gets the shot (`ai-video-model-router`).
 
@@ -42,6 +43,7 @@ Hands off: concept/brand direction → `image-art-director`; which references mu
 
 ## Workflow
 
+0. **Pick the surface.** ChatGPT Images by default for the project's existing ChatGPT → Lumina chain and for typography-heavy frames; Nano Banana 3 when the shot needs layers, alpha cutouts, depth maps, many references (up to ~14), 8K, or a direct Google Flow → Veo handoff. Keep one surface as the source of truth for a character's masters. Apply [nano-banana-3-adapter.md](references/nano-banana-3-adapter.md) whenever NB3 is used.
 1. **Fix the frame before the words.** Choose ratio first (9:16 vertical, 16:9 wide, 2:3 poster, 1:1). Keep every keyframe of one clip at the **same ratio and pixel size** — video tools stretch mismatched end frames.
 2. **Number every input and give it one job.** `Image 1 = Character Master (face, hair, body) · Image 2 = Look Master (outfit) · Image 3 = Location Master (layout, light) · Image 4 = previous accepted frame (pose, screen direction)`. Say how they combine. Attach only references that own something this frame must preserve.
 3. **Write the prompt in labeled blocks** (order matters; see [prompt-anatomy.md](references/prompt-anatomy.md)):
@@ -76,6 +78,7 @@ When a keyframe pack is requested, also give the pack table (slot, time, what ch
 - Depth: foreground / subject / background and a light contrast are named
 - Edit prompts change one thing and list what must not change
 - Text quoted, positioned and counted; "no other text" present when needed
+- On NB3: characters named consistently, new pose stated explicitly on MIDDLE/END, camera-left/right spelled out, text frames at 2K+
 - Volatile model names, limits and prices come from the project's `MODEL_ADAPTERS.md` or a dated research note, not from this skill
 
 ## Operating rules

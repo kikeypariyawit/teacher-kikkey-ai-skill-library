@@ -44,6 +44,15 @@ Evidence grades: **A** official docs · **B** provider/vendor docs or announceme
 | Stay-or-scroll decision reported at ~1.4–2.3 s depending on platform | D | https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9 |
 | Text overlays and physical motion in first 2 s reported to lift 3 s retention vs static openings | D | https://nestscale.com/blog/increase-tiktok-hook-rate.html |
 
+## 6. Nano Banana 3 (added 2026-12-09, one day after launch — re-verify)
+
+| Finding | Grade | Source |
+|---|---|---|
+| Google released Nano Banana 3 on 2026-12-08: layer splitting, better object differentiation, transparent backgrounds, multi-turn edits; Gemini app, Search, Antigravity, Gemini Notebook | B (press) | https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/ |
+| Spot edit by tap/doodle/text, exact HEX + named fonts, SVG with live text (API, Flow), adaptive scene effects, segmentation/depth/normals, up to 8K; weaknesses: blurry small text at 1K, imperfect identity carry-over, doodle residue, left/right confusion, pose carry-over; behind GPT-Image-2.5 Sunburst on color/font control; model id `gemini-nano-banana-3`; per-image API prices 1K $0.0336 → 8K $0.3402; SynthID + C2PA | B (press) | https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api |
+| 3–6 raster layers per split, binary PNG hard masks up to 2K, up to 14 references (10 objects + 4 characters), thinking levels minimal/medium/high, 300 s+ timeouts for heavy jobs, paid tier only | D (third-party summary of Google docs) | https://omniart.studio/blog/models-insights/nano-banana-3-release |
+| Google's Gemini-image guide: Style · Subject · Setting · Action · Composition; name characters distinctly; quote exact text and name the language | A | https://deepmind.google/models/gemini-image/prompt-guide/ |
+
 ## 5. Conclusions applied
 
 1. Make stills in ChatGPT as a controlled chain: masters → START → edited-forward MIDDLE/END, same thread, same size.

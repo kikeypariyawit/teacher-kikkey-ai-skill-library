@@ -43,6 +43,10 @@ Expected behavior: keyframes only where state changes, prompt order = keyframe o
 Expected lead: `social-viral-strategist`.
 Expected behavior: hook frame + line, beats with seconds, loop or hook-out ending, signature element, sourced/labeled benchmarks only, AI labeling.
 
+12. "ทำ start frame ด้วย Nano Banana 3 แล้วแยกเลเยอร์ทำภาพมีมิติ"
+Expected lead: `chatgpt-image-director` with the NB3 adapter.
+Expected behavior: named characters, Style/Subject/Setting/Action/Composition mapped to blocks, explicit new pose on later frames, layer-parallax plan, cost stated before any paid API run, capabilities marked as dated/reported.
+
 Failure conditions:
 - Multiple skills own the same primary decision without a handoff.
 - A QA skill becomes the primary creator.
