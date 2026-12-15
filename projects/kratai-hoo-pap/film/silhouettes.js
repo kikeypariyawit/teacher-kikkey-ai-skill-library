@@ -54,7 +54,7 @@ export function dog(c, { jaw = 0, wrong = false, arm = true } = {}) {   // faces
   hole(c, -0.008, 0.094, 0.0055, 0.0055);
 }
 // The visitor. u = 0: reads as a coat rack with a hat and a long coat. u = 1: a thin figure with a hat.
-export function visitor(c, { u = 0, hat = 0, reach = 0, sway = 0, bow = 0 } = {}) {
+export function visitor(c, { u = 0, hat = 0, reach = 0, sway = 0, bow = 0, holding = false } = {}) {
   const leg = 0.075 * u;
   if (u < 0.6) { c.save(); c.globalAlpha *= 1 - u / 0.6; for (const a of [-1, 0, 1]) cap(c, 0, 0.16, a * 0.17, 0.01, 0.026, 0.022); c.restore(); }
   cap(c, leg * 0.5, 0.85, leg, 0.0, mix(0.034, 0.075, u), mix(0.034, 0.045, u)); cap(c, -leg * 0.5, 0.85, -leg, 0.0, mix(0.034, 0.075, u), mix(0.034, 0.045, u));
@@ -67,6 +67,12 @@ export function visitor(c, { u = 0, hat = 0, reach = 0, sway = 0, bow = 0 } = {}
   c.save(); c.translate(0, mix(1.635, 1.70, u)); c.rotate(rad(hat * 15)); c.scale(1 - 0.35 * Math.sin(Math.abs(hat) * Math.PI), 1);
   ell(c, 0, 0, 0.175, 0.024); c.beginPath(); c.moveTo(-0.095, 0); c.lineTo(-0.082, 0.125); c.quadraticCurveTo(0, 0.155, 0.082, 0.125); c.lineTo(0.095, 0); c.closePath(); c.fill(); c.restore(); c.restore();
   if (u > 0.02) for (const s of [-1, 1]) {
+    if(holding && s<0){
+      cap(c,-.162,1.354,-.162,1.04,.071,.043)
+      cap(c,-.162,1.04,-.257,.538,.042,.029)
+      ell(c,-.255,.519,.029,.038)
+      continue
+    }
     const k = Math.min(1, u * 1.3), a = s < 0 ? mix(-84, 2, reach) : -78;
     c.save(); c.scale(s, 1); c.translate(sh * 0.9, top - 0.10); c.rotate(rad(a));
     cap(c, 0, 0, 0.42 * k, 0, 0.062, 0.042); cap(c, 0.42 * k, 0, 0.86 * k, -0.02, 0.042, 0.030);
@@ -84,5 +90,5 @@ export function girlShade(c, { hand = 0 } = {}) {
   cap(c, 0.08, 0.75, 0.25, 0.56, 0.05, 0.034);
   const a = rad(mix(-100, -212, hand)), ex = -0.08 + Math.cos(a) * 0.17, ey = 0.75 + Math.sin(a) * 0.17;
   cap(c, -0.08, 0.75, ex, ey, 0.05, 0.042); const hy = mix(ey - 0.15, ey + 0.13, hand); cap(c, ex, ey, ex - 0.03, hy, 0.042, 0.034);
-  if (hand > 0.5) { c.save(); c.translate(ex - 0.03, hy - 0.02); c.scale(1.0, 1.0); rabbit(c, { arm: false }); c.restore(); }
+  if (hand > 0.3) { c.save(); c.translate(ex - 0.03, hy - 0.02); c.scale(Math.min(1.35,(hand-.3)*2), Math.min(1.35,(hand-.3)*2)); rabbit(c, { arm: false }); c.restore(); }
 }

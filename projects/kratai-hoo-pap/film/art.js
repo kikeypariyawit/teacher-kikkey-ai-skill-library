@@ -33,7 +33,7 @@ function wood(cv,rnd,w,h,n,horizontal){
     rect(fade(0,0,0,h,'#100b164f','#08071400','#19121809','#120e1b25','#100c17b0'),0,0,w,h)
   })
 }
-function memorial(c){
+function memorial(c,insert=false){
  const {fill,rect,oval,line,fade}=brush(c)
  rect('#241a17',0,0,146,184)
  for(let i of [2,6,9,12]){c.lineWidth=i==9?3:1;c.strokeStyle=i==9?'#32251c':'#bc9560';c.strokeRect(i,i,146-2*i,184-2*i)}
@@ -52,7 +52,10 @@ function memorial(c){
    line('#2a2928',2,'M'+(x-7)+' 64q4 -2 13 0')
  }
  fill('#8f8d8a','M59 70L55 85L64 85L60 82Z');line('#534e4d',1.3,'M53 93L61 94L68 92')
- c.translate(105,151);c.scale(396,-396)
+ if(insert){
+   rect(fade(69,95,138,95,'#241f2000','#3430319e','#191417ce'),65,26,70,139)
+   c.translate(100,149);c.scale(436,-436)
+ }else{c.translate(105,151);c.scale(396,-396)}
  c.fillStyle='#4e4e4d';rabbit(c,{fold:1,armTo:[.026,-.15]})
  c.translate(.004,.004);c.fillStyle='#dfdeda';rabbit(c,{fold:1,armTo:[.026,-.15]})
  for(let i=0;i<3;i++)line('#898785',.002,'M-.002 '+(.021+i*.011)+'q.02 -.005 .038 .001')
@@ -110,6 +113,7 @@ export function makeSet({cv,tex,rnd,scene,add}){
  box(-1.12,1.62,.135,.79,.04,.27,beam);box(-1.12,1.64,.25,.8,.015,.035,rail)
  for(let x of [-1.4,-.84])box(x,1.54,.1,.035,.2,.04,beam).rotation.x=.8
  const portrait=plane(-1.12,1.916,.10,.42,.54,{map:tex(cv(146,184,memorial))})
+ const normalPic=portrait.material.map,insertPic=tex(cv(146,184,c=>memorial(c,true)))
  const flowers=cv(155,190,c=>{
   const {oval,rect,line}=brush(c)
   for(let k=0;k<=46;k++){
@@ -124,7 +128,7 @@ export function makeSet({cv,tex,rnd,scene,add}){
  cyl(-.838,1.69,.15,.036,.024,.09,0x75433a);cyl(-.838,1.73,.15,.037,.037,.009,0xcda163)
  for(let i=0;i<3;i++)cyl(-.85+i*.012,1.8,.15,.002,.002,.18,0x975337).rotation.z=(1-i)*.07
  const key=new T.PointLight('#b6e8e4',0,1.9);key.position.set(-.86,1.92,.85);scene.add(key)
- return {wax,room:{under,vent,key},portrait}
+ return {wax,room:{under,vent,key,normalPic,insertPic},portrait}
 }
 function child(c,state,raise,bird,guard,breath){
  const {fill,rect,oval,line,fade}=brush(c)
@@ -252,8 +256,10 @@ export function makeCast({cv,tex,add}){
     c.save();c.translate(104,0);c.scale(q,1)
     let skin=fade(23,60,105,95,'#fff4b4','#f3a55c','#914a35','#493037','#1d1724')
     for(let i=3;i>=0;i--){
-      let x=[39,29,31,45][i],y=[33,50,66,81][i],d='M109 95L71 '+(y+16)+'L'+(x+12)+' '+(y+8)+'L'+x+' '+y
-      line('#1f1018',18,d);line(skin,15,d);line('#ffcb80',1.5,'M'+(x-4)+' '+(y-5)+'l12 4')
+      let x=[44,37,39,48][i],y=[33,50,66,81][i],d='M109 95L71 '+(y+16)+'L'+(x+12)+' '+(y+8)+'L'+x+' '+y
+      line('#1f1018',18,d);line(skin,15,d);line('#b76541',1.3,'M'+(x+12)+' '+(y+5)+'l-4 7');line('#e18a4c',1,'M'+(x+15)+' '+(y+7)+'l-4 6')
+      oval('#ffd18c',x+1,y-1,5,3,.48)
+      line('#ffcb80',1.5,'M'+(x-4)+' '+(y-5)+'l12 4')
     }
     fill(skin,'M114 44L78 65L54 92Q37 112 67 129L119 144Z')
     line('#391817',19,'M79 119Q37 112 34 92');line(skin,16,'M79 119Q37 112 34 92')
@@ -267,14 +273,15 @@ const lens=new T.Vector3()
 export function finish({g,scene,camera,renderer,t,id,TL,light,dark,lit,L,em,p3,ember,tip,cl,amb,tube,tubeOn,glow,el,wax,room,portrait,jx,lv}){
   let w=g.canvas.width,h=g.canvas.height
   const flash=Math.exp(-(((t-10.04)/.075)**2))+.45*Math.exp(-(((t-10.31)/.045)**2))
-  cl.color.set('#ffdaa9');cl.intensity=L*5.15
+  cl.color.set('#ffdaa9');cl.intensity=id==="S09"?Math.max(4.2,L*6.9):L*5.15
   cl.position.y=.67;cl.decay=1.55
   amb.color.set(light?'#a2c4c2':'#70b1c3');amb.groundColor.set('#1c2838')
   amb.intensity=dark?0:light?.18+.94*tubeOn:.31+flash*.85
   tube.color.set('#b2d6c6')
   room.vent.material.emissiveIntensity=dark?0:light?tubeOn:1.2+flash
-  room.key.intensity=dark||light?0:id==='S04'?.82:.28
-  room.under.visible=!light;room.under.position.x=['S06','S07','S11'].includes(id)?-.24:-.62
+  portrait.material.map=id==='S04'?room.insertPic:room.normalPic
+  room.key.intensity=dark||light?0:id==='S04'?(.84-.34*smooth((t-16)/1.9)):.28
+  room.under.visible=!light;room.under.position.x=['S06','S07','S11'].includes(id)?-.15:id==='S05'?-.40:-.62
   el.distance=1.05;el.intensity=em*.39;el.position.set(.15,.515,2.23)
   wax.material.emissiveIntensity=lit?.17*L:0
   scene.background.set(dark?'#000000':'#060c12')
@@ -310,7 +317,7 @@ export function finish({g,scene,camera,renderer,t,id,TL,light,dark,lit,L,em,p3,e
     if(lit){
       bloom(0,-25,238,['#ff95394e','#fc772925','#fe831412','#ff831600'])
       bloom(0,-27,80,['#ffd17bb0','#ff8f3466','#ff78241a','#ff581200'])
-      const ht=78*(.55*lv+.45)*(.95+.09*sin(t*28)),dx=jx*1100-54*smooth((t-50.42)/.54)
+      const ht=78*(.55*lv+.45)*(.95+.09*sin(t*28))*(1-.5*smooth((t-50.8)/.19)),dx=id==="S10"?-6-36*smooth((t-50.14)/.84)+3*sin(t*17):jx*1100
       g.transform(1,0,-dx/ht,1,0,0)
       fill(fade(0,0,0,-ht,'#5c83e4','#fff8ad','#fe9b21'),'M0 0Q-29 -4 0 '+(-ht)+'Q26 -7 0 0')
       oval('#fff7d3',0,-20,10,18)
@@ -326,7 +333,7 @@ export function finish({g,scene,camera,renderer,t,id,TL,light,dark,lit,L,em,p3,e
     bloom(206,510,630,['#29697b27','#173b4d16','#10253500'])
     g.globalCompositeOperation='source-over'
   }
-  g.save();g.translate(540,1030);g.scale(1,1.64)
+  g.save();g.translate(540,id==='S09'?880:1030);g.scale(1,1.64)
   let v=g.createRadialGradient(0,0,120,0,0,758)
   v.addColorStop(0,'#02030b00');v.addColorStop(.45,'#01051122');v.addColorStop(.77,'#01040d90');v.addColorStop(1,'#01020aff')
   rect(v,-550,-680,1100,1350);g.restore()

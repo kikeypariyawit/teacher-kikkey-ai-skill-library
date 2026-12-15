@@ -48,12 +48,12 @@ const CAM = {
   S01: [[0, [0, 2.30, 7.4], [0, 1.50, 0]], [5, [0, 2.22, 6.9], [0, 1.50, 0]]],
   S02: [[5, [-.15, 2.15, 6.5], [0, 1.52, 0]], [10, [.18, 2.05, 6.45], [.09, 1.50, 0]]],
   S03: [[10, [.1, 2.0, 6.45], [.1, 1.50, 0]], [13, [.1, 1.95, 5.98], [.14, 1.52, 0]]],
-  S04: [[13, [-.78, 2.05, 2.5], [-1.1, 1.82, 0]], [18.5, [-.98, 1.93, 1.18], [-1.06, 1.85, 0]]],
-  S05: [[18.5, [-.22, 1.75, 5.2], [.045, 1.36, 0]], [22.5, [-.18, 1.70, 4.85], [.056, 1.38, 0]]],
+  S04: [[13, [-.78, 2.05, 2.5], [-1.1, 1.82, 0]], [18.5, [-1.02, 1.95, .99], [-1.04, 1.826, 0]]],
+  S05: [[18.5, [-.22, 1.75, 5.2], [.21, 1.36, 0]], [22.5, [-.18, 1.70, 4.85], [.26, 1.38, 0]]],
   S06: [[22.5, [.10, 1.02, 4.75], [.0, 1.00, 1.4]], [28.3, [.10, 1.02, 4.40], [.035, 1.00, 1.4]]],
   S07: [[28.3, [.10, 1.02, 4.40], [.035, 1.00, 1.4]], [35.3, [.14, 1.16, 4.22], [.05, 1.073, 1.0]]],
   S08: [[35.3, [.30, 1.75, 3.6], [.40, 1.55, 0]], [37.4, [.75, 1.75, 3.9], [.92, 1.30, 0]], [39.6, [-1.65, 4.25, 5.0], [.62, .76, .3]], [42, [-1.55, 4.0, 4.5], [.72, .92, .1]]],
-  S09: [[42, [.12, 1.75, 6.4], [.12, 1.42, 0]], [49.5, [.08, 1.20, 5.2], [.10, 1.62, 0]]],
+  S09: [[42, [.12, 1.75, 6.4], [.12, 1.42, 0]], [49.5, [.08, 1.72, 5.65], [.10, 1.59, 0]]],
   S10: [[49.5, [.15, .80, 3.35], [.15, .56, 2.2]], [51, [.15, .76, 3.10], [.15, .55, 2.2]]],
   S11: [[51, [.10, 1.00, 4.35], [.02, .92, 1.5]], [58, [.08, 1.00, 4.10], [.02, .94, 1.5]]],
   S12: [[58, [.1, 2.2, 7.0], [.12, 1.42, 0]], [LOOP, [.38, 1.9, 5.3], [.48, 1.18, 0]]],
@@ -83,7 +83,7 @@ window.render = (t) => {
   scene.background.set(light ? '#0c1112' : '#050506');
   /* the girl */
   let pose = 'play'; if (t >= 8.6) pose = 'back'; if (id === 'S06') pose = t > 27.4 ? 'blow' : 'soft'; if (id === 'S07') pose = t > 33.6 ? 'fear' : t >= 32.6 ? 'stare' : 'blow'; if (t >= 35.3) pose = 'back'; if (t >= 43) pose = 'stare'; if (t >= 46) pose = 'fear'; if (dark) pose = 'fear'; if (loop) pose = 'play';
-  const cu = id === 'S06' || id === 'S07' || id === 'S11'; poseGirl(pose,t,em,L); girl.visible = !p3 && !light && id !== 'S10'; girl.position.set(cu ? -.15 : id==="S09" ? -.52+.14*E(t,45,47) : -.62, 0, cu ? 1.72 : 1.74); girl.lookAt(camera.position.x, 0, camera.position.z);
+  const cu = id === 'S06' || id === 'S07' || id === 'S11'; poseGirl(pose,t,em,L); girl.visible = !p3 && !light && id !== 'S10'; girl.position.set(cu ? -.15 : id==="S05"?-.4 : id==="S09" ? -.52+.14*E(t,45,47) : -.62, 0, cu ? 1.72 : 1.74); girl.lookAt(camera.position.x, 0, camera.position.z);
   palms.visible = id === 'S10'; palms.position.set(.15, .50, 2.27); palms.rotation.z = .02 * Math.sin(t * 31);
   body.visible = dark && p2 > 0; body.position.set(.10, -.205, 1.36); body.material.color.setScalar(p2);
   /* shadows */
@@ -93,11 +93,11 @@ window.render = (t) => {
     /* 1. it stands on the wall from frame 0 */
     let u = 0, d = 1.98, x = .848, hat = 0, reach = 0, bow = 0;
     if (t >= 41) hat = -E(t, 41.0, 41.44);
-    if (t >= 42 && !loop) { const step = [43, 44.6, 46, 47.2].reduce((n, q) => n + E(t, q, q + .45), 0) / 4; u = E(t, 42.2, 43.2); d = lerp(1.98, 1.17, step); x = lerp(.848, .34, step); reach = E(t, 45.5, 48); bow = .62 * E(t, 48.2, 49.5); }
+    if (t >= 42 && !loop) { const step = [43, 44.6, 46, 47.2].reduce((n, q) => n + E(t, q, q + .45), 0) / 4; u = E(t, 42.2, 43.2); d = lerp(1.98, 1.17, step); x = lerp(.848, .34, step); reach = .72 * E(t, 43.25, 46.05) + .28 * E(t, 48.2, 49.4); bow = .87 * E(t, 48.2, 49.5); }
     if (loop) hat = 0;
     if (id !== 'S10') {
        const p=proj(x,0,d);
-       wallDraw(c=>S.visitor(c,{u,hat,reach,bow,sway:.012*Math.sin(t*W*13)}),{...p,x:p.x+jx*.55,a:A*.96,blur:1.2+(p.s-1)*1.6});
+       wallDraw(c=>S.visitor(c,{u,hat,reach,bow,sway:.012*Math.sin(t*W*13)}),{...p,x:p.x+jx*.55,a:id==="S09"?.94:A*.96,blur:1.2+(p.s-1)*1.6});
     }
     /* 2. its arm, from the hand back to the coat: faint at first, plain once the ear has opened */
     const show = E(t, 33.5, 35.6), bx = .42, by = 1.52;
@@ -111,7 +111,7 @@ window.render = (t) => {
     if (t >= 10.35 && t < 42.4) {
       const r = E(t, 10.35, 10.75) * (1 - E(t, 41.6, 42.3)); const fold = t < 28 ? E(t, 11.0, 11.35) : 1 - .48 * E(t, 29.4, 29.75) - .52 * E(t, 30.7, 31.1), grow = E(t, 32.0, 33.4)*.875;
       const nod = t < 28 ? Math.max(0, Math.sin(seg(t, 20.3, 20.8) * Math.PI)) + Math.max(0, Math.sin(seg(t, 21.1, 21.6) * Math.PI)) + .9 * E(t, 24.6, 25.1) * (1 - E(t, 27.6, 28.2)) : 0;
-      const cuS = cu || t >= 35.3, px = lerp(bx, .40, +cuS), py = cuS ? 1.44 : by; arm(px + hx + .04, py + .10, r * A);
+      const cuS = cu || t >= 35.3, px = lerp(bx, .40, +cuS), py = cuS ? 1.44 : by-(id==='S05'?.12*nod:0); arm(px + hx + .04, py + .10, r * A);
       wallDraw((c) => S.rabbit(c, { wrong: true, arm: false, fold, grow, nod, wag: t < 27 ? Math.sin(st(t) * 4) * .3 : 0 }), { x: px + hx, y: py, s: cuS?3.04:3.3, a: A * r, blur: 1.6 });
     }
     /* 4. the girl's own hands */
@@ -119,8 +119,8 @@ window.render = (t) => {
     wallDraw((c) => S.rabbit(c, { wag: Math.sin(st(loop ? t - 63 : t) * 6) * .5 }), { x: gx + hx, y: gy, s: 3.0, a: A * gr, flip: -1 });
     wallDraw((c) => S.bird(c, { flap: Math.sin(st(t) * 9 + .6) * (1 - E(t, 7.4, 7.7)) }), { x: gx + hx, y: lerp(gy + .08, .7, E(t, 8.5, 9.0)), s: 2.5, a: A * B(5.5, 8.6, .3) });
   }
-  if (light) { const sh = .86 * tubeOn; wallDraw((c) => S.visitor(c, { u: 1, hat: -.9 }), { x: .95, y: 0, s: 1.12, a: sh, blur: 2.5 }); wallDraw((c) => S.girlShade(c, { hand: E(t, 60.6, 61.1) }), { x: .41, y: 0, s: 1.08, a: sh, blur: 2.2 });
-    wallDraw(c=>{c.strokeStyle=INK;c.lineWidth=.034;c.lineCap='round';c.beginPath();c.moveTo(.68,.604);c.lineTo(.654,.55);c.stroke()}, {x:0,y:0,s:1,a:sh,blur:2}); }
+  if (light) { const sh = .86 * tubeOn; wallDraw((c) => S.visitor(c, { u: 1, hat: -.9, holding:true }), { x: .95, y: 0, s: 1.12, a: sh, blur: 2.5 }); wallDraw((c) => S.girlShade(c, { hand: E(t, 60.6, 61.1) }), { x: .41, y: 0, s: 1.08, a: sh, blur: 2.2 });
+    wallDraw(c=>{c.strokeStyle=INK;c.lineWidth=.034;c.lineCap='round';c.beginPath();c.moveTo(.68,.604);c.lineTo(.668,.571);c.stroke()}, {x:0,y:0,s:1,a:sh,blur:2}); }
   shTex.needsUpdate = true;
   finish({g,scene,camera,renderer,t,id,TL,light,dark,lit,L,em,p3,ember,tip,cl,amb,tube,tubeOn,glow,el,wax,room,portrait,jx,lv});
   window.hasBody=body.visible || close.visible;
