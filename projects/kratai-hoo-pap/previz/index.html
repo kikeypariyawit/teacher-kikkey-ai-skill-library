@@ -1,0 +1,199 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>กระต่ายหูพับ — previz (blocking only)</title>
+<!-- Serve the project folder (python3 -m http.server) and open /previz/. Space = play / pause, arrows = ±1 s, ?t=30 = start there.
+     This file fixes blocking, camera, shadow geometry and timing. It is NOT the look: the look is made in the final film. -->
+<style>
+@font-face{font-family:Trirong;src:url(fonts/Trirong-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Chonburi;src:url(fonts/Chonburi-Regular.ttf)}
+html,body{margin:0;height:100%;background:#0b0705;overflow:hidden}
+#stage{position:relative;height:100vh;aspect-ratio:9/16;margin:auto;overflow:hidden;container-type:size}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#sub,#hook{position:absolute;left:7cqw;right:7cqw;text-align:center;color:#fff3df;white-space:pre-line;text-shadow:0 .4cqw 1.6cqw #000,0 0 .6cqw #000}
+#sub{top:12.5cqh;font:600 5.6cqw/1.45 Trirong}#sub.dad{color:#ffd08a}#sub.girl{color:#ffb3bd}
+#hook{top:13cqh;font:400 8.2cqw/1.35 Chonburi}
+#tag{position:absolute;left:4cqw;top:6.5cqh;font:600 2.7cqw Trirong;color:#fff3df;opacity:.55}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head>
+<body><div id="stage"><div id="hook"></div><div id="sub"></div><div id="tag">เรื่องแต่ง</div></div>
+<script type="module">
+import * as THREE from 'three';
+import * as S from './silhouettes.js';
+const TL = await (await fetch('../timeline.json')).json();
+await Promise.all([document.fonts.load('600 40px Trirong', 'กระต่าย'), document.fonts.load('40px Chonburi', 'กระต่าย')]);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / (b - a)), ss = (x) => x * x * (3 - 2 * x), E = (t, a, b) => ss(seg(t, a, b));
+const stage = document.getElementById('stage'), sub = document.getElementById('sub'), hook = document.getElementById('hook');
+
+/* ---------- fixed geometry (metres) ---------- */
+const FLAME = new THREE.Vector3(0.15, 0.52, 2.2), D = FLAME.z;          // wall is the plane z = 0
+const WALL = { x0: -2.2, x1: 2.2, h: 3.5 };
+/* A caster at distance d from the flame throws a shadow scaled by D/d around the flame axis. */
+const proj = (x, y, d) => { const s = D / d; return { x: FLAME.x + (x - FLAME.x) * s, y: FLAME.y + (y - FLAME.y) * s, s }; };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+stage.prepend(renderer.domElement); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0b0705');
+const camera = new THREE.PerspectiveCamera(41, 9 / 16, 0.05, 60);
+const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setPixelRatio(devicePixelRatio); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+size(); addEventListener('resize', size);
+
+const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
+const tex = (c, px = true) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (px) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; } return t; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const planks = (w, h, step, base, vertical) => cv(w, h, (c) => {
+  for (let i = 0; i < (vertical ? w : h); i += step) {
+    const k = 0.84 + rnd() * 0.22; c.fillStyle = `rgb(${base.map((v) => v * k | 0)})`; vertical ? c.fillRect(i, 0, step, h) : c.fillRect(0, i, w, step);
+    c.fillStyle = 'rgba(20,8,4,.55)'; vertical ? c.fillRect(i, 0, 1, h) : c.fillRect(0, i, w, 1);
+    for (let g = 0; g < 9; g++) { c.fillStyle = 'rgba(30,12,5,.16)'; const a = rnd() * (vertical ? h : w), l = 8 + rnd() * 30, o = i + 1 + (rnd() * (step - 2) | 0); vertical ? c.fillRect(o, a, 1, l) : c.fillRect(a, o, l, 1); }
+  }
+});
+const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); scene.add(m); return m; };
+const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.95, ...o });
+add(new THREE.PlaneGeometry(4.4, WALL.h), std({ map: tex(planks(106, 84, 8, [172, 138, 104], true)) }), 0, WALL.h / 2, 0);
+const ceilShade = cv(4, 64, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(8,5,10,.92)'); g.addColorStop(.42, 'rgba(8,5,10,.30)'); g.addColorStop(.7, 'rgba(8,5,10,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+const shade = add(new THREE.PlaneGeometry(4.4, WALL.h), new THREE.MeshBasicMaterial({ map: tex(ceilShade, false), transparent: true, depthWrite: false }), 0, WALL.h / 2, .02);
+const floor = add(new THREE.PlaneGeometry(4.4, 4.2), std({ map: tex(planks(106, 100, 7, [120, 82, 56], false)) }), 0, 0, 2.1); floor.rotation.x = -Math.PI / 2;
+for (const s of [-1, 1]) { const w = add(new THREE.PlaneGeometry(4.2, WALL.h), std({ map: tex(planks(100, 84, 8, [150, 106, 70], true)) }), s * 2.2, WALL.h / 2, 2.1); w.rotation.y = -s * Math.PI / 2; }
+add(new THREE.BoxGeometry(0.8, 0.05, 0.55), std({ color: '#7a4526' }), 0.15, 0.27, 2.2); // low table
+for (const [x, z] of [[-.2, 2], [.5, 2], [-.2, 2.42], [.5, 2.42]]) add(new THREE.BoxGeometry(.05, .26, .05), std({ color: '#5a3018' }), x, .13, z);
+add(new THREE.CylinderGeometry(.09, .07, .03, 14), std({ color: '#cfd8d6' }), .15, .31, 2.2);
+const wax = add(new THREE.CylinderGeometry(.026, .03, .15, 10), std({ color: '#f5e7c4', emissive: '#7a3a10', emissiveIntensity: .6 }), .15, .40, 2.2);
+add(new THREE.BoxGeometry(.72, .04, .24), std({ color: '#6b3c20' }), -1.12, 1.62, .13); // shelf for dad
+const photo = cv(72, 92, (c) => {
+  c.fillStyle = '#17110d'; c.fillRect(0, 0, 72, 92); c.fillStyle = '#b9b4aa'; c.fillRect(5, 5, 62, 82);
+  c.fillStyle = '#4a4742'; c.fillRect(10, 62, 44, 25); c.beginPath(); c.ellipse(30, 64, 22, 10, 0, 0, 7); c.fill();
+  c.fillStyle = '#dcd6ca'; c.beginPath(); c.ellipse(29, 38, 14, 18, 0, 0, 7); c.fill(); c.fillRect(24, 52, 10, 10);
+  c.fillStyle = '#2b2926'; c.beginPath(); c.ellipse(29, 25, 16, 10, 0, 0, 7); c.fill(); c.fillRect(22, 36, 4, 2); c.fillRect(33, 36, 4, 2); c.fillRect(25, 46, 9, 2); c.fillRect(23, 45, 2, 1); c.fillRect(34, 45, 2, 1);
+  c.save(); c.translate(54, 76); c.scale(230, -230); c.fillStyle = '#efe9dd'; S.rabbit(c, { fold: 1 }); c.restore();
+});
+const shrine = [add(new THREE.PlaneGeometry(.40, .51), std({ map: tex(photo) }), -1.12, 1.90, .10)];
+const gar = cv(48, 60, (c) => { for (let i = 0; i <= 24; i++) { const a = Math.PI * (0.02 + i / 25 * 0.96), x = 24 + Math.cos(a) * 20, y = 14 + Math.sin(a) * 34; c.fillStyle = i % 2 ? '#ffb020' : '#ff8a1a'; c.fillRect(x - 2, y - 2, 5, 5); } });
+shrine.push(add(new THREE.PlaneGeometry(.48, .58), std({ map: tex(gar), transparent: true }), -1.12, 1.86, .115));
+shrine.push(add(new THREE.CylinderGeometry(.035, .03, .09, 10), std({ color: '#c9463a' }), -.86, 1.69, .14));
+add(new THREE.BoxGeometry(1.5, .12, 1.0), std({ color: '#51608a' }), -1.35, .07, 3.35);     // mattress
+
+/* ---------- the wall-shadow layer: one canvas, wall metres -> px ---------- */
+const K = 300, SH = cv(4.4 * K, WALL.h * K, () => {}), sc = SH.getContext('2d'), shTex = tex(SH, false);
+const shMesh = add(new THREE.PlaneGeometry(4.4, WALL.h), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, toneMapped: false }), 0, WALL.h / 2, .012);
+const INK = '#1a0b08';
+const TMP = cv(SH.width, SH.height, () => {}), tc = TMP.getContext('2d');
+/* each silhouette is drawn solid, then laid on the wall once: overlapping parts never stack */
+const wallDraw = (fn, { x, y, s, a = .88, blur = 2, flip = 1 }) => { if (a <= 0.01) return;
+  tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, TMP.width, TMP.height); tc.fillStyle = INK; tc.translate((x - WALL.x0) * K, (WALL.h - y) * K); tc.scale(s * K * flip, -s * K); fn(tc);
+  sc.save(); sc.globalAlpha = a; sc.filter = `blur(${blur}px)`; sc.drawImage(TMP, 0, 0); sc.restore(); };
+/* authored position on the wall for hands and dad, physical projection for the visitor */
+const visitorAt = (x, d, o, a = .86) => { const p = proj(x, 0, d); wallDraw((c) => S.visitor(c, o), { ...p, a, blur: 1.5 + (p.s - 1) * 2.2 }); };
+
+/* ---------- people: low-res sprites ---------- */
+function girlTex(face, hands, tear) {
+  return tex(cv(64, 76, (c) => {
+    const skin = '#f0b98c', hair = '#24130f', red = '#e0405a', dk = '#b02a45';
+    c.fillStyle = dk; c.beginPath(); c.ellipse(32, 69, 19, 7, 0, 0, 7); c.fill(); c.fillStyle = red; c.beginPath(); c.moveTo(21, 43); c.lineTo(43, 43); c.lineTo(48, 70); c.lineTo(16, 70); c.fill();
+    const arm = (x0, y0, x1, y1) => { c.lineCap = 'round'; c.lineWidth = 7; c.strokeStyle = red; c.beginPath(); c.moveTo(x0, y0); c.lineTo((x0 + x1) / 2, (y0 + y1) / 2); c.stroke(); c.lineWidth = 5; c.strokeStyle = skin; c.beginPath(); c.moveTo((x0 + x1) / 2, (y0 + y1) / 2); c.lineTo(x1, y1); c.stroke(); };
+    if (hands === 'chest') { c.fillStyle = dk; c.fillRect(22, 50, 20, 9); c.fillStyle = skin; c.fillRect(28, 50, 8, 7); c.fillStyle = '#c98a62'; c.fillRect(31, 50, 1, 7); } else if (hands === 'up') { arm(40, 47, 57, 34); arm(36, 48, 55, 37); } else { arm(23, 48, 22, 64); arm(41, 48, 42, 64); }
+    c.fillStyle = hair; c.beginPath(); c.ellipse(32, 25, 17, 18, 0, 0, 7); c.fill(); c.fillRect(15, 25, 34, 12);
+    if (face !== 'back') {
+      const o = { front: 0, left: -5, right: 5 }[face]; c.fillStyle = skin; c.beginPath(); c.ellipse(32 + o, 30, 12, 12, 0, 0, 7); c.fill(); c.fillStyle = hair; c.fillRect(20 + o * .6, 17, 24, 8);
+      c.fillStyle = '#1b0e0c'; c.fillRect(26 + o * 1.3, 30, 3, 4); c.fillRect(35 + o * 1.3, 30, 3, 4); c.fillStyle = '#fff'; c.fillRect(26 + o * 1.3, 30, 1, 1); c.fillRect(35 + o * 1.3, 30, 1, 1); c.fillStyle = '#8d3b2f'; c.fillRect(30 + o * 1.3, 38, tear ? 5 : 4, 1);
+      if (tear) { c.fillStyle = '#cfefff'; c.fillRect(26 + o * 1.3, 35, 2, 5); c.fillRect(36 + o * 1.3, 35, 2, 7); }
+    } else { c.fillStyle = '#3a211a'; c.fillRect(24, 12, 2, 20); c.fillRect(38, 14, 2, 18); }
+  }));
+}
+const G = { play: girlTex('back', 'up'), back: girlTex('back', 'down'), left: girlTex('left', 'down'), right: girlTex('right', 'chest'), front: girlTex('front', 'chest'), tear: girlTex('front', 'chest', true) };
+const dadT = tex(cv(72, 96, (c) => { c.fillStyle = '#3d5a80'; c.beginPath(); c.moveTo(18, 48); c.lineTo(54, 48); c.lineTo(60, 92); c.lineTo(12, 92); c.fill(); c.lineCap = 'round'; c.lineWidth = 8; c.strokeStyle = '#3d5a80'; c.beginPath(); c.moveTo(20, 52); c.lineTo(10, 44); c.stroke(); c.lineWidth = 6; c.strokeStyle = '#d99f72'; c.beginPath(); c.moveTo(10, 44); c.lineTo(6, 34); c.stroke(); c.fillStyle = '#d99f72'; c.fillRect(31, 40, 10, 10); c.beginPath(); c.ellipse(33, 28, 13, 16, 0, 0, 7); c.fill(); c.fillStyle = '#1c1210'; c.beginPath(); c.ellipse(37, 18, 16, 11, 0, 0, 7); c.fill(); c.fillRect(42, 18, 8, 14); c.fillRect(24, 28, 3, 3); c.fillRect(33, 28, 3, 3); c.fillRect(26, 37, 8, 1); }));
+const sprite = (t, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), std({ map: t, alphaTest: .5, side: THREE.DoubleSide })); m.geometry.translate(0, h / 2, 0); scene.add(m); return m; };
+const girl = sprite(G.play, .82, .97), dad = sprite(dadT, .98, 1.30);
+
+/* ---------- light ---------- */
+const flameTex = tex(cv(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(.14, 'rgba(255,190,90,.85)'); g.addColorStop(.45, 'rgba(255,120,30,.20)'); g.addColorStop(1, 'rgba(255,90,10,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }), false);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(glow);
+const tip = new THREE.Mesh(new THREE.SphereGeometry(.02, 10, 10), new THREE.MeshBasicMaterial({ color: '#fff2c8', toneMapped: false })); tip.scale.y = 2.1; scene.add(tip);
+const ember = new THREE.Mesh(new THREE.SphereGeometry(.007, 8, 8), new THREE.MeshBasicMaterial({ color: '#ff3a12', toneMapped: false })); ember.position.set(.15, .488, 2.2); scene.add(ember);
+const cl = new THREE.PointLight('#ffa95c', 1, 0, 1.7), fill = new THREE.PointLight('#ff9a50', 1, 4, 1.4), amb = new THREE.HemisphereLight('#6f86c9', '#3a2014', 1), tube = new THREE.DirectionalLight('#dcecff', 0); tube.position.set(0, 4, 3); scene.add(cl, fill, amb, tube);
+const flick = (t) => 1 + .05 * Math.sin(t * 11.3) + .04 * Math.sin(t * 17.9 + 1) + .03 * Math.sin(t * 29.1 + 2);
+
+/* ---------- camera keys: [t, pos, look]; a new shot starts with a cut ---------- */
+const CAM = {
+  S01: [[0, [0, 2.40, 7.5], [0, 1.50, 0]], [5, [0, 2.36, 7.1], [0, 1.52, 0]]],
+  S02: [[5, [-.22, 2.3, 6.6], [-.05, 1.55, 0]], [9.17, [.22, 2.3, 6.4], [.05, 1.55, 0]]],
+  S03: [[9.17, [0, 2.2, 6.2], [0, 1.55, 0]], [12.5, [-.25, 2.1, 5.4], [-.28, 1.62, 0]]],
+  S04: [[12.5, [-.72, 2.15, 2.5], [-1.1, 1.84, 0]], [17.5, [-.92, 2.02, 1.55], [-1.08, 1.86, 0]]],
+  S05: [[17.5, [.1, 2.3, 6.9], [.05, 1.40, 0]], [21.67, [.1, 2.2, 6.3], [.05, 1.38, 0]]],
+  S06: [[21.67, [-.1, 2.25, 6.0], [-.15, 1.62, 0]], [25.83, [-.2, 2.15, 5.1], [-.25, 1.75, 0]]],
+  S07: [[25.83, [-.2, 2.15, 5.1], [-.25, 1.70, 0]], [26.9, [-.2, 2.15, 5.1], [-.20, 1.68, 0]], [30, [.45, 2.1, 4.9], [.78, 1.18, 0]]],
+  S08: [[30, [.45, 2.1, 4.9], [.78, 1.18, 0]], [33.2, [-1.7, 4.3, 5.1], [.62, .72, .35]], [35.83, [-1.75, 4.25, 4.9], [.66, .78, .25]]],
+  S09: [[35.83, [.15, 2.2, 6.3], [.2, 1.45, 0]], [42.5, [.05, 2.35, 7.7], [0, 1.62, 0]]],
+  S10: [[42.5, [-.05, 2.3, 7.2], [0, 1.62, 0]], [45.4, [-.1, 2.2, 6.6], [-.02, 1.6, 0]], [49.17, [-.15, 2.1, 5.9], [-.15, 1.6, 0]]],
+  S11: [[49.17, [.12, 1.12, 4.45], [.06, .80, 1.8]], [53.33, [.12, 1.08, 4.25], [.06, .80, 1.8]]],
+  S12: [[53.33, [0, 2.45, 7.7], [0, 1.50, 0]], [59.16, [.02, 2.2, 6.0], [.02, 1.62, 0]]],
+  LOOP: [[59.17, [0, 2.40, 7.5], [0, 1.50, 0]], [60, [0, 2.40, 7.5], [0, 1.50, 0]]]
+};
+const shotAt = (t) => t >= 59.17 ? 'LOOP' : TL.shots.find((s) => t >= s.t0 && t < s.t1).id;
+
+window.DUR = TL.dur;
+window.render = (t) => {
+  t = clamp(t, 0, 59.999); const id = shotAt(t), past = id === 'S05', light = t >= 53.33 && t < 59.17, blown = (t >= 51.67 && t < 53.33), f = flick(t);
+  const ks = CAM[id]; let i = 0; while (i < ks.length - 2 && t > ks[i + 1][0]) i++; const k = ss(seg(t, ks[i][0], ks[i + 1][0]));
+  camera.position.set(...ks[i][1].map((v, j) => lerp(v, ks[i + 1][1][j], k))); camera.lookAt(...ks[i][2].map((v, j) => lerp(v, ks[i + 1][2][j], k)));
+  /* flame level */
+  let lv = 1; lv *= 1 - .75 * Math.exp(-(((t - 9.45) / .22) ** 2)); if (past) lv = 1.1 * (1 - E(t, 21.1, 21.35)); if (t > 49.1 && t < 51.67) lv = 1 - .25 * E(t, 51.2, 51.6); if (t >= 36 && t < 49.1) lv = 1 - .28 * E(t, 36, 41); if (blown || light) lv = 0;
+  const jx = .012 * Math.sin(t * 9.1) + (t > 36 && t < 49.1 ? -.02 : 0), L = lv * f;
+  cl.position.set(FLAME.x + jx, FLAME.y + .12, FLAME.z + .05); cl.intensity = (past ? 11 : t > 36 && t < 49.17 ? lerp(8.2, 14, E(t, 36.5, 40)) : 8.2) * L; cl.color.set(past ? '#ffcf95' : '#ffab66'); fill.position.set(-.2, 1.0, 3.4); fill.intensity = 1.0 * L;
+  glow.position.set(FLAME.x + jx * .5, FLAME.y + .01, FLAME.z); glow.scale.setScalar(.62 * L + .0001); glow.visible = tip.visible = lv > .01; tip.position.set(FLAME.x + jx * .4, FLAME.y, FLAME.z);
+  ember.visible = blown; ember.scale.setScalar(1.6 * (1 - .8 * E(t, 51.8, 53.2)));
+  const tubeOn = light ? (t < 53.45 ? 1 : t < 53.6 ? .08 : t < 53.7 ? .9 : t < 53.9 ? .1 : 1) : 0;
+  tube.intensity = 2.1 * tubeOn; amb.intensity = light ? .25 + 1.4 * tubeOn : blown ? .015 : past ? .75 : .55; amb.color.set(light ? '#d5e6ff' : past ? '#c9a06a' : '#6f86c9');
+  scene.background.set(light ? '#1b2126' : past ? '#150b05' : '#0b0705');
+  shade.visible = !light; shade.material.opacity = 1 - .55 * E(t, 36.5, 39) * (t < 49.17 ? 1 : 0); shrine.forEach((m) => { m.visible = !past; }); wax.material.emissiveIntensity = blown ? .02 : light ? 0 : .6;
+  /* people */
+  let pose = 'play'; if (t > 9.3) pose = 'back'; if (t >= 14 && t < 17.5) pose = 'left'; if (past) pose = 'play'; if (t >= 21.67) pose = 'back'; if (t >= 27.2) pose = 'right'; if (t >= 36) pose = 'right'; if (t >= 39.9) pose = 'front'; if (t >= 42.5) pose = 'back'; if (t >= 49.17) pose = 'tear'; if (light) pose = 'front'; if (t >= 59.17) pose = 'play';
+  girl.material.map = G[pose]; const close = id === 'S11'; girl.position.set(close ? -.20 : past ? -.30 : -.62, 0, close ? 1.82 : 1.74); girl.lookAt(camera.position.x, 0, camera.position.z);
+  dad.visible = past; dad.position.set(-.98, 0, 1.45); dad.scale.x = -1; dad.lookAt(camera.position.x, 0, camera.position.z);
+  /* shadows on the wall */
+  sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, SH.width, SH.height);
+  const B = (a, b, r = .12) => E(t, a, a + r) * (1 - E(t, b, b + r)), hx = jx * 1.6, A = .86 * clamp(lv * 1.2);
+  if (!light && !blown && !past) {
+    /* 1. the visitor — on the wall from frame 0; never in the flashback */
+    let u = 0, d = 1.98, x = .99, hat = 0, reach = 0;
+    if (t >= 24.2 && t < 35.0) hat = .0; if (t >= 35.0) hat = -E(t, 35.0, 35.2);
+    if (t >= 35.83 && t < 59) { u = E(t, 35.83, 37.4); d = lerp(1.98, 1.13, E(t, 37.0, 42.3)); x = lerp(.99, .40, E(t, 37.0, 42.3)); reach = E(t, 38.5, 42); }
+    if (t >= 42.5 && t < 49.17) { d = lerp(1.13, 1.03, seg(t, 42.5, 49)); x = .42; reach = .8 + .2 * Math.sin(t * 2); }
+    visitorAt(x, d, { u, hat, reach, sway: .01 * Math.sin(t * 1.3) }, A * (t >= 42.5 && t < 49.17 ? .62 : .86));
+    /* 2. its arm: long, thin, dim, leads from the hand back to the coat */
+    const arm = (hx0, hy0, a) => { if (a <= .01) return; sc.save(); sc.globalAlpha = a * .30; sc.filter = 'blur(5px)'; sc.strokeStyle = INK; sc.lineWidth = 15; sc.lineCap = 'round'; const X = (v) => (v - WALL.x0) * K, Y = (v) => (WALL.h - v) * K; sc.beginPath(); sc.moveTo(X(hx0), Y(hy0)); sc.quadraticCurveTo(X(lerp(hx0, .95, .55)), Y(hy0 - .34), X(.93), Y(1.40)); sc.stroke(); sc.restore(); };
+    const first = t >= 59.17 ? 0 : E(t, 1.25, 1.5) * (1 - E(t, 5.6, 5.8)), bx = .44, by = 1.56;
+    const step = (v) => Math.floor(v * 8) / 8;
+    if (first > 0) { const px = lerp(.80, bx, first); arm(px + .02, by - .02, first * A); wallDraw((c) => S.rabbit(c, { wrong: true, arm: false, wag: Math.sin(step(t) * 7) * .6 }), { x: px + hx, y: by - .03, s: 3.0, a: A * first }); }
+    const b2 = B(6.1, 7.3), d2 = B(7.6, 9.25, .15); arm(bx + .04, by - .05, Math.max(b2, d2) * A);
+    wallDraw((c) => S.bird(c, { flap: Math.sin(step(t) * 9), wrong: true, arm: false }), { x: bx + .04 + hx, y: by + .06, s: 2.5, a: A * b2 });
+    wallDraw((c) => S.dog(c, { jaw: Math.max(0, Math.sin((t - 7.75) * 7)), wrong: true, arm: false }), { x: bx + .02 + hx, y: by - .02, s: 2.9, a: A * d2 });
+    /* 3. the girl's own hands */
+    const gr = t >= 59.17 ? 1 : 1 - E(t, 5.55, 5.7), gx = -.40, gy = 1.46;
+    wallDraw((c) => S.rabbit(c, { wag: Math.sin(step(t) * 6) * .5 }), { x: gx + hx, y: gy, s: 3.0, a: A * gr, flip: -1 });
+    wallDraw((c) => S.bird(c, { flap: Math.sin(step(t) * 9 + .6) }), { x: gx + hx, y: gy + .08, s: 2.5, a: A * B(5.7, 7.3) });
+    wallDraw((c) => S.dog(c, { jaw: Math.max(0, Math.sin((t - 8.0) * 7)) }), { x: gx + hx, y: gy, s: 2.9, a: A * B(7.35, 9.25), flip: -1 });
+    /* 4. dad — always from the LEFT, under his photo */
+    const r3 = t < 12.5 ? E(t, 9.9, 10.3) : t < 17.5 ? 1 : 0;
+    if (r3) wallDraw((c) => S.rabbit(c, { fold: E(t, 10.83, 11.1), wag: Math.sin(step(t) * 4) * .3, armTo: [.60, -.20] }), { x: lerp(-1.1, -.30, r3) + hx, y: 1.50, s: 3.6, a: A * r3, flip: -1 });
+    const db = E(t, 21.8, 22.8);
+    if (t >= 21.67 && t < 26.4) wallDraw((c) => S.dadShh(c, { k: E(t, 23.9, 24.3) }), { x: -.52 + hx, y: 1.42, s: 2.2, a: A * db, blur: 3 });
+    if (t >= 26.4 && t < 35.83) wallDraw((c) => S.dadPoint(c, { k: E(t, 26.4, 26.85) }), { x: -.52 + hx, y: 1.42, s: 2.2, a: A * (1 - .45 * E(t, 30, 33)), blur: 3 });
+    if (t >= 42.5 && t < 49.17) { const g = E(t, 42.5, 43.1), gone = E(t, 46.9, 47.3); wallDraw((c) => S.dadGuard(c, { k: g }), { x: -.20 + hx, y: 1.22, s: 1.9, a: .97 * E(t, 42.4, 42.7) * (1 - .55 * gone), blur: 2 });
+      wallDraw((c) => S.rabbit(c, { fold: .55 + .45 * Math.cos(step(Math.max(0, t - 47.5)) * 7), armTo: [.60, -.20] }), { x: -.28 + hx, y: 1.95, s: 3.2, a: .98 * gone, flip: -1, blur: 1.5 }); }
+  }
+  if (past && lv > .05) { /* flashback: two hands, two rabbits, right corner EMPTY */
+    wallDraw((c) => S.rabbit(c, { wag: Math.sin(Math.floor(t * 8) / 8 * 6) * .5 }), { x: .22 + hx, y: 1.50, s: 3.0, a: .86 });
+    wallDraw((c) => S.rabbit(c, { fold: 1, wag: Math.sin(Math.floor(t * 8) / 8 * 5) * .5, armTo: [.30, -.60] }), { x: -.50 + hx, y: 1.58, s: 3.5, a: .86, flip: -1 });
+  }
+  if (light) wallDraw((c) => { c.beginPath(); c.ellipse(0, .1, .20, .26, 0, 0, 7); c.fill(); }, { x: -.62, y: .12, s: 1.1, a: .22, blur: 16 });
+  shTex.needsUpdate = true;
+  /* text */
+  const h = t < 1.25 || t >= 59.17 ? 'เล่นเงาอยู่คนเดียว' : t < 5 ? 'เล่นเงาอยู่คนเดียว\nแต่มีกระต่าย 2 ตัว' : ''; hook.textContent = h;
+  const ln = TL.lines.find((l) => t >= l.t0 - .2 && t < Math.max(l.t1 + .35, l.t0 + 1.8)); const broken = { N02: 'หนูทำนก มันก็ทำนก\nหนูทำหมา มันก็ทำหมา', N04: 'ทั้งโลกมีคนเดียวที่ทำกระต่ายหูพับ…\nคือพ่อ ที่เพิ่งเสียไป', D01: 'เล่นเสร็จต้องเป่าเทียนนะลูก…\nให้เงากลับบ้าน', N08: 'เงาใหญ่ขึ้น…\nแปลว่ามันเดินเข้ามาใกล้เทียน', N09: 'ถ้าเป่าเทียน มันก็หาย…\nแต่พ่อก็ต้องหายไปด้วย', N10: 'หลายปีผ่านไป…\nหนูเพิ่งนึกออก', N11: 'กระต่ายตัวแรก…\nหูมันไม่ได้พับ' };
+  sub.textContent = h || !ln ? '' : broken[ln.id] || ln.text; sub.className = ln ? ln.who : '';
+  renderer.render(scene, camera);
+};
+const q = new URLSearchParams(location.search); let T = +(q.get('t') || 0), play = !q.has('still'), last = performance.now();
+window.render(T); window.READY = true;
+if (!q.has('still')) { addEventListener('keydown', (e) => { if (e.code === 'Space') play = !play; if (e.code === 'ArrowRight') T += 1; if (e.code === 'ArrowLeft') T = Math.max(0, T - 1); });
+  const loop = (n) => { if (play) T = (T + (n - last) / 1000) % 60; last = n; window.render(T); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script></body></html>
