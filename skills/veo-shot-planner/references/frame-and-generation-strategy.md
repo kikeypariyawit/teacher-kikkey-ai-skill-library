@@ -8,6 +8,7 @@
 | Start frame only | Entry composition, identity, wardrobe or prop state matters | Allow expression, blocking and camera to evolve from the real frame |
 | Start and end frames | A specific endpoint is essential to a reveal, match cut or next-shot state | Verify compatible endpoints and supported controls; remove end lock if acting becomes interpolation |
 | End frame only | The chosen surface explicitly supports it and the destination matters more than entry | Otherwise use a supported route; never invent this option |
+| START/MIDDLE/END or multi-keyframe | The turn mid-shot, or several states in one long take, must be seen | Plan the timeline with `keyframe-sequence-director`; fall back to split clips |
 
 State yes/no and a concrete reason for each start/end frame. Never generate both by default. Match camera side, lens-feel, anatomy, wardrobe, lighting, prop state and feasible travel between endpoints. A static-looking pair can flatten performance; design different readable states with a feasible path when a pair is justified. Do not chain every shot to the previous final frame: re-anchor identity and location when drift appears.
 

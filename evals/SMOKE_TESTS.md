@@ -31,6 +31,22 @@ Expected lead: `visual-qa`; add `bev-campaign-qa` if campaign facts are involved
 8. "ทำ printable pack ขายเด็ก 5-7 ปี"
 Expected lead: `educational-product-builder`; optional `digital-product-launcher`.
 
+9. "เขียนพรอมต์ ChatGPT ทำ start frame กับ end frame ฉากนางเอกเปิดประตูร้านตอนฝนตก ให้ภาพมีมิติ"
+Expected lead: `chatgpt-image-director`; `keyframe-sequence-director` only if a timeline beyond two frames is requested.
+Expected behavior: numbered reference roles, labeled prompt blocks, END derived from accepted START by an edit with INTENTIONAL DELTA, same size for both frames, named foreground/subject/background and light contrast.
+
+10. "ช็อต 20 วิ อยากได้ start middle end หลายภาพ ให้ตัดต่อง่าย"
+Expected lead: `keyframe-sequence-director`, handing stills to `chatgpt-image-director` and the final prompt to `veo-shot-planner`.
+Expected behavior: keyframes only where state changes, prompt order = keyframe order, camera path per segment, cut points/handles, verified tool capability or a start-only fallback.
+
+11. "คิดสูตรไวรัลคลิป AI ซีเนมาติก 30 วิ"
+Expected lead: `social-viral-strategist`.
+Expected behavior: hook frame + line, beats with seconds, loop or hook-out ending, signature element, sourced/labeled benchmarks only, AI labeling.
+
+12. "ทำ start frame ด้วย Nano Banana 3 แล้วแยกเลเยอร์ทำภาพมีมิติ"
+Expected lead: `chatgpt-image-director` with the NB3 adapter.
+Expected behavior: named characters, Style/Subject/Setting/Action/Composition mapped to blocks, explicit new pose on later frames, layer-parallax plan, cost stated before any paid API run, capabilities marked as dated/reported.
+
 Failure conditions:
 - Multiple skills own the same primary decision without a handoff.
 - A QA skill becomes the primary creator.
