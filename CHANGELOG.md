@@ -1,3 +1,8 @@
+# 2026-12-17 — Meng To 3D & procedural film extension
+
+- Vendored eight selected MIT-licensed skills from MengTo/Skills at commit `d78598e2100ea55bae02f509e84ed9a31c154fd4` with supporting files and upstream licenses.
+- Exposed the same bundles to Claude Code and Codex with relative links, preserving the existing skills and adding a focused routing guide and suggested M1 preview/export profile.
+
 # 5.1.0 — Code animation skill — 2026-11-05
 
 - Vendored `XiaoyeCodes/code-animation-prompts` (commit 103ac7e) as a project skill at `.claude/skills/code-animation-prompts/` (341 style prompts, 196 reference stills, picker, `styles.py`, `render_video.py`). Demo `.mp4` files omitted to keep the repo small; upstream free-share license kept as `UPSTREAM_LICENSE.md`.

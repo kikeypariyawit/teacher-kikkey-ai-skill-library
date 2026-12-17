@@ -58,6 +58,11 @@ Approved references define identity/state. Prompts direct what those approved as
 - `monetization-strategist` — Realistic creator revenue systems.
 - `workflow-router` — Routes complex requests to the smallest useful skill chain.
 
+### Code-rendered 3D / procedural film
+- Eight curated MIT-licensed Meng To skills add realistic set lighting, cinematic cameras, short-film direction, transitions, outdoor skies, sky rays, and falling foliage.
+- Shared between Claude Code (`.claude/skills/`) and Codex (`.agents/skills/` links). See [the pinned-source import and M1 guide](docs/MENGTO_3D_PROCEDURAL_FILM_GUIDE.md).
+- Load only the skills needed for the current scene; existing Three.js and motion-design skills remain available.
+
 ## Repository structure
 
 ```text

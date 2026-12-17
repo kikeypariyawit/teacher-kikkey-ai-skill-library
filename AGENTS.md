@@ -59,6 +59,13 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Code-rendered motion graphics / animated title cards / HTML-to-MP4 in a chosen style → `code-animation-prompts` (in `.claude/skills/`; free-share license, never resell). BEV and ghost-series style picks + Openjutsu notes: `docs/CODE_ANIMATION_AND_OPENJUTSU_GUIDE.md`
 - Never face/body-swap real children from BEV footage; character swaps only for approved fictional characters or consenting adults.
 
+### Code-rendered 3D and procedural film (Meng To)
+- Code-rendered short-film shot order / local-vs-global timeline → `direct-procedural-short-films`.
+- Photorealistic set lighting/material/grounding → `light-photorealistic-threejs-sets`; camera optics → `control-camera-lenses`; first-person movement → `block-first-person-camera-motion`; motivated shot transitions → `design-motion-for-shot-transitions`.
+- Outdoor sky, sunlight shafts, falling foliage → the narrowest matching `3d-sky-background`, `3d-sky-rays`, or `3d-falling-leaves`.
+- Apply existing Three.js/motion skills as needed, not as a mandatory chain. Start with a short representative render and scale quality based on measured device performance.
+- Source, exact imported revision and M1 starting profile: `docs/MENGTO_3D_PROCEDURAL_FILM_GUIDE.md`. Avoid executing bundled scripts without review.
+
 ### Image
 - Concept + prompt + art direction → `image-art-director`
 - Final visual audit → `visual-qa`
