@@ -59,6 +59,9 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Code-rendered motion graphics / animated title cards / HTML-to-MP4 in a chosen style → `code-animation-prompts` (in `.claude/skills/`; free-share license, never resell). BEV and ghost-series style picks + Openjutsu notes: `docs/CODE_ANIMATION_AND_OPENJUTSU_GUIDE.md`
 - Never face/body-swap real children from BEV footage; character swaps only for approved fictional characters or consenting adults.
 
+### Cinematic 2.5D / layered image animation
+- Original still-to-motion cinematic parallax, depth-layer construction, photo/illustration animation and resource-aware local shot rendering → `cinematic-2-5d-animation` (in `.claude/skills/`, linked in `.agents/skills/`). Own the layer route and deterministic shot implementation; reuse visual references, story and cinematic direction from existing skills as needed. Start with a measured proxy; use full 3D or AI video only when shot action requires it.
+
 ### Code-rendered 3D and procedural film (Meng To)
 - Code-rendered short-film shot order / local-vs-global timeline → `direct-procedural-short-films`.
 - Photorealistic set lighting/material/grounding → `light-photorealistic-threejs-sets`; camera optics → `control-camera-lenses`; first-person movement → `block-first-person-camera-motion`; motivated shot transitions → `design-motion-for-shot-transitions`.
