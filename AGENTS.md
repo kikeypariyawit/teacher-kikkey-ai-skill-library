@@ -56,6 +56,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Current Roblox platform claims → verify official Creator Hub; use dated research notes rather than silently hard-coding volatile limits
 
 ### Code animation (vendored project skill)
+- Narrated local-first short explainers / original visual analogies, data or 3D diagrams → `explainer-video` (in `.claude/skills/`, linked from `.agents/skills/`). For established Thai long-form, prefer `thai-explainer-studio`. The upstream engine is not imported; review: `docs/EXPLAINER_VIDEO_SECURITY_REVIEW_2026-12-18.md`.
 - Code-rendered motion graphics / animated title cards / HTML-to-MP4 in a chosen style → `code-animation-prompts` (in `.claude/skills/`; free-share license, never resell). BEV and ghost-series style picks + Openjutsu notes: `docs/CODE_ANIMATION_AND_OPENJUTSU_GUIDE.md`
 - Never face/body-swap real children from BEV footage; character swaps only for approved fictional characters or consenting adults.
 
