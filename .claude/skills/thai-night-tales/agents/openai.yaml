@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thai Night Tales • 2.5D"
+  short_description: "สร้างการ์ตูนเล่าเรื่องหลอนแบบไทย ภาพซ้อนชั้น 2.5D"
+  default_prompt: "ใช้ $thai-night-tales ทำหนังสั้นเล่าเรื่องหลอนภาษาไทย มีเบาะแสให้คนดูเห็นก่อนเฉลยและจบในตอน"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic 3D Story Studio"
+  short_description: "กำกับหนังสั้นไทย 3D แบบเรื่องเรือ ตั้งแต่บทถึงตรวจไฟล์"
+  default_prompt: "ใช้ $cinematic-3d-story-studio ทำหนังสั้นไทย 2 นาทีในสไตล์เรื่องเรือ เริ่มจากบทและสตอรี่บอร์ด พร้อมประเมินเครดิตก่อนเจนเสียง"

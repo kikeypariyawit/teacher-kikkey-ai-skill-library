@@ -1,0 +1,71 @@
+{
+  "id": "demo",
+  "title": {
+    "th": "ชื่อเรื่อง",
+    "en": "Title"
+  },
+  "fps": 30,
+  "sources": [],
+  "shorts": [],
+  "thumb": {
+    "big": "?",
+    "icon": "question",
+    "pose": "shock"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "dur": {
+        "th": 5,
+        "en": 5
+      },
+      "chapter": {
+        "th": "",
+        "en": ""
+      },
+      "props": {
+        "question": {
+          "th": "ฉากที่ 1",
+          "en": "Scene 1"
+        }
+      }
+    },
+    {
+      "id": "s02",
+      "type": "hook",
+      "dur": {
+        "th": 5,
+        "en": 5
+      },
+      "chapter": {
+        "th": "",
+        "en": ""
+      },
+      "props": {
+        "question": {
+          "th": "ฉากที่ 2",
+          "en": "Scene 2"
+        }
+      }
+    },
+    {
+      "id": "s03",
+      "type": "hook",
+      "dur": {
+        "th": 5,
+        "en": 5
+      },
+      "chapter": {
+        "th": "",
+        "en": ""
+      },
+      "props": {
+        "question": {
+          "th": "ฉากที่ 3",
+          "en": "Scene 3"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Metal Shot Review"
+  short_description: "Check 3D camera, lighting, and color before rendering"
+  default_prompt: "Use $metal-shot-review to test representative frames and verify my 3D film export."

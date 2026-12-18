@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Performance Analyst"
+  short_description: "เทียบผลจากข้อมูลจริงของช่องและวางแผนทดสอบครั้งถัดไป"
+  default_prompt: "ใช้ $content-performance-analyst วิเคราะห์ข้อมูลที่แนบและเสนอการทดสอบหนึ่งอย่างตามหลักฐาน"

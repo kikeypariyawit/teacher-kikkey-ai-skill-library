@@ -1,0 +1,13 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>New scene</title>
+<style>body{margin:0;background:#111}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/tools/node_modules/three/build/three.module.js","three/addons/":"/tools/node_modules/three/examples/jsm/"}}</script>
+<body><script type="module">
+import * as THREE from "three";
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(1080,1920); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(42,9/16,.1,100);
+camera.position.z=5;
+window.DURATION=5;
+window.seek=(seconds)=>{ /* Set object transforms here using seconds. */ renderer.render(scene,camera); };
+window.seek(0); window.__ready=true;
+</script></body></html>

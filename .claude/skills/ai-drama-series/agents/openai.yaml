@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Drama Series Studio"
+  short_description: "สร้างซีรีส์ดราม่า AI ตั้งแต่บทจนถึงวิดีโอพร้อมฉาย"
+  default_prompt: "ใช้ $ai-drama-series สร้างซีรีส์ดราม่า AI จากไอเดียนี้: ..."

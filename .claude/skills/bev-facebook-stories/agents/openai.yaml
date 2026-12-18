@@ -1,0 +1,4 @@
+interface:
+  display_name: "BEV • Facebook Stories & Reels"
+  short_description: "เขียนโพสต์และบทคลิป BEV จากภาพกิจกรรมจริงให้พ่อแม่เล่นตามได้"
+  default_prompt: "ใช้ $bev-facebook-stories เขียนโพสต์ Facebook และบท Reel จากภาพ BEV ให้พ่อแม่เล่นกับลูกได้ พร้อมระบุภาพและจังหวะเฉลย"

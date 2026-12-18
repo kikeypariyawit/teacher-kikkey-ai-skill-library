@@ -1,0 +1,16 @@
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {readFile,writeFile} from 'node:fs/promises';
+const [src,dst,t]=process.argv.slice(2);
+if(!src||!dst||!src.endsWith('.scad')||!dst.endsWith('.stl'))throw Error('Usage: node export.mjs file.scad new.stl [0…1]');
+if(t!==undefined&&!(Number(t)>=0&&Number(t)<=1))throw Error('Expected time between 0 and 1');
+const dep=createRequire(resolve('package.json')).resolve('openscad-wasm');
+const {createOpenSCAD}=await import(pathToFileURL(dep));
+const mod=await createOpenSCAD();
+const code=await readFile(src,'utf8');
+const stl=await mod.renderToStl((t===undefined?'':'$t='+Number(t)+';\n')+code);
+const count=(stl.match(/facet normal/g)||[]).length;
+if(!count||/nan|infinity/i.test(stl))throw Error('No valid facets');
+await writeFile(dst,stl,{flag:'wx'});
+console.log(dst,count,'triangles');
