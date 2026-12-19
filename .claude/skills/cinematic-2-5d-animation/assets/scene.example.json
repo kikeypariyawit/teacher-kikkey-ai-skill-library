@@ -1,0 +1,13 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "duration": 4,
+  "camera": {"pan_x": 0.02, "pan_y": -0.005, "zoom_start": 1.08, "zoom_end": 1.13},
+  "layers": [
+    {"path": "sky-clean-plate.png", "depth": 0.1, "opacity": 1},
+    {"path": "landscape.png", "depth": 0.35, "opacity": 1},
+    {"path": "subject.png", "depth": 0.65, "opacity": 1},
+    {"path": "foreground.png", "depth": 1, "opacity": 0.95}
+  ]
+}
