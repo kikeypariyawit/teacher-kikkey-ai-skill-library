@@ -1,0 +1,5 @@
+film/node_modules/
+film/out/
+film/frames/
+film/.venv/
+.DS_Store
