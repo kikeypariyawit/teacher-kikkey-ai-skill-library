@@ -2,3 +2,6 @@ __pycache__/
 .DS_Store
 .env
 *.local
+
+# local backups / deleted skills
+.trash/
