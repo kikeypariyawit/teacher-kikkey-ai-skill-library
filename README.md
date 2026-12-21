@@ -42,6 +42,8 @@ Approved references define identity/state. Prompts direct what those approved as
 - `veo-shot-planner` — Start/end-frame strategy, shot engineering and ready-to-paste motion prompt packs after routing.
 - `continuity-supervisor` — Cross-shot/cross-episode character, wardrobe, prop, location and story-state continuity.
 - `episode-qa` — Pre-generation and post-generation episode QA and repair.
+- `fantasy-series-showrunner` — Original globally legible fantasy worlds, rules, fair twists, clue/payoff ledgers and season arcs.
+- `film-delivery-qc` — Actual timeline, asset SHA-256, manifest and evidence-based final delivery/release gates.
 
 ### Roblox Game Studio
 - `roblox-retention-game-director` — FTUE, core/session/meta loops, replayability, progression, social play, analytics instrumentation, discovery-signal diagnosis, mobile performance, and Codex implementation handoffs.
@@ -103,6 +105,12 @@ ai-drama-episode-producer
 ```
 
 For cinematic/non-vertical work, invoke `vertical-drama-retention-director` only when short-form/social attention architecture is relevant.
+
+## AI Drama skills for Codex and Claude Code
+
+The 16 AI Drama skills have project entrypoints under `.agents/skills/` and `.claude/skills/`, backed by the canonical `skills/` directory. These entries apply in a checkout of this project; they are not an account-level installation by themselves. Open this repository in the agent, or explicitly request the canonical skill path. Run `python scripts/validate_ai_drama_pack.py` to check these entrypoints and canonical skill references.
+
+Use `fantasy-series-showrunner` before episode story design for original fantasy, mystery, lore, and season setup. Use `film-delivery-qc` after editorial `episode-qa` for the technical release manifest and real-file evidence. A manifest PASS is not a visual review or publishing authorization.
 
 ## Decision ownership
 

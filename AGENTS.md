@@ -35,6 +35,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 
 ### AI Drama
 - Full next episode / do everything / finish for final approval → `ai-drama-episode-producer`
+- High-concept original international fantasy / rules of magic / season mystery and fair twists → `fantasy-series-showrunner`
 - Story causality / episode architecture → `ai-drama-story-engine`
 - Vertical hook / viewer-question chain / retention pacing → `vertical-drama-retention-director`
 - Character bible → `character-architect`
@@ -48,6 +49,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 - Veo/Flow-style shots / start-end frames / generation prompts → `veo-shot-planner`
 - Cross-shot / cross-episode state → `continuity-supervisor`
 - Episode audit → `episode-qa`
+- Technical delivery, selected take hashes, edit timeline and release evidence → `film-delivery-qc`
 
 ### Roblox
 - Core game concept / FTUE / retention / replayability / progression / social / live-ops / analytics / mobile product design → `roblox-retention-game-director`
@@ -167,6 +169,9 @@ Use the narrowest single specialist skill or short chain needed; do not invoke t
 14. For Roblox, instrument onboarding/progression/economy hypotheses before guessing from anecdotes when data can be collected.
 15. For Roblox, do not trade join time, memory or low-end mobile usability for an unnecessarily large world.
 16. For Roblox purchases, protect non-payer viability, receipt integrity and current paid-random-item policy compliance.
+
+## Fantasy and release extensions
+For a new fantasy series or lore-changing rewrite, use `fantasy-series-showrunner` before the story engine. For a focused existing episode, preserve approved lore and skip it unless needed. For an explicit delivery/release request, use `film-delivery-qc` after `episode-qa`; when only a script/plan exists, label rendered-media review pending. Run `python scripts/validate_ai_drama_pack.py` for project entrypoint/pack structure.
 
 ## Cinematic production standard
 For prestige / cinematic / โปรดักชัน 100 ล้าน briefs, load the producer's bundled prestige-direction reference for production design, location geometry, performance, camera/light, edit and sound. When the scene's scale is a story function, use `cinematic-setpiece-director`; when a location must recur as authored world design, use `ai-production-designer`. Use model capability evidence before tool-specific controls. Treat the requested budget as an artistic aspiration, not spending authorization. Skill handoffs do not require parallel agents. Preserve existing smallest-chain routing.

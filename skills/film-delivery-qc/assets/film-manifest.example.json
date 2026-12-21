@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "episode_id": "EP01",
+  "target_duration_ms": 4000,
+  "tolerance_ms": 500,
+  "assets": [
+    {
+      "id": "REF01",
+      "kind": "reference",
+      "state": "planned"
+    },
+    {
+      "id": "TAKE01",
+      "kind": "take",
+      "state": "planned"
+    },
+    {
+      "id": "TAKE02",
+      "kind": "take",
+      "state": "planned"
+    },
+    {
+      "id": "MASTER01",
+      "kind": "master",
+      "state": "planned"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "purpose": "Opening anomaly",
+      "in_ms": 0,
+      "out_ms": 2000,
+      "reference_ids": [
+        "REF01"
+      ],
+      "take_id": "TAKE01"
+    },
+    {
+      "id": "S02",
+      "purpose": "Character makes a choice",
+      "in_ms": 2000,
+      "out_ms": 4000,
+      "reference_ids": [
+        "REF01"
+      ],
+      "take_id": "TAKE02"
+    }
+  ],
+  "master_id": "MASTER01",
+  "reviews": {}
+}
