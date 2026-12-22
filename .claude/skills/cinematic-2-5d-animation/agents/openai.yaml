@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic 2.5D Animation"
+  short_description: "Image-layer cinematic motion and local rendering"
+  default_prompt: "Use $cinematic-2-5d-animation to turn my story or still images into a cinematic 2.5D video."

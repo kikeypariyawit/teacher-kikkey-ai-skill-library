@@ -60,6 +60,9 @@ Approved references define identity/state. Prompts direct what those approved as
 - `monetization-strategist` — Realistic creator revenue systems.
 - `workflow-router` — Routes complex requests to the smallest useful skill chain.
 
+### Cinematic 2.5D animation
+- `cinematic-2-5d-animation` — original layered-image filmmaking, depth-aware parallax, conservative camera choreography, shot-level tool routing and local MP4 rendering. Includes style recipes, an editable scene manifest and a lightweight Pillow/FFmpeg renderer. Available as a project skill in `.claude/skills/` with a Codex link in `.agents/skills/`.
+
 ### Code-rendered 3D / procedural film
 - Eight curated MIT-licensed Meng To skills add realistic set lighting, cinematic cameras, short-film direction, transitions, outdoor skies, sky rays, and falling foliage.
 - Shared between Claude Code (`.claude/skills/`) and Codex (`.agents/skills/` links). See [the pinned-source import and M1 guide](docs/MENGTO_3D_PROCEDURAL_FILM_GUIDE.md).
