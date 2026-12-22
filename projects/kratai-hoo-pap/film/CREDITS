@@ -1,0 +1,27 @@
+กระต่ายหูพับ • ฉบับตรวจงาน
+
+บท กติกา ไทม์ไลน์ และต้นแบบเงามือจากโปรเจกต์ของ Kikkey
+https://github.com/kikeypariyawit/teacher-kikkey-ai-skill-library/tree/project/kratai-hoo-pap-v1/projects/kratai-hoo-pap
+ปรับจาก previz/index.html และ previz/silhouettes.js ตามใบสั่งงาน
+ฉาก ตัวละคร พื้นผิว ภาพถ่ายสมมติ เอฟเฟกต์เสียง และดนตรีห้าโน้ตสร้างด้วยโค้ดในโปรเจกต์
+ไม่มีการใช้วิดีโอสต็อกหรือเสียงโคลนเด็ก
+
+ตัวอักษรจาก ../previz/fonts/ ภายใต้ SIL Open Font License 1.1
+Chonburi • https://github.com/google/fonts/tree/main/ofl/chonburi
+Trirong SemiBold • https://github.com/google/fonts/tree/main/ofl/trirong
+ดูไฟล์ OFL-Chonburi.txt และ OFL-Trirong.txt ข้างไฟล์ฟอนต์
+
+เสียงไกด์สำหรับตรวจจังหวะเท่านั้น ห้ามนำเสียงไกด์ไปเผยแพร่
+ทดสอบ Microsoft Premwadee ผ่าน edge-tts แต่บริการส่งไฟล์กลับมาไม่ครบ
+เสียงเด็กในฉบับตรวจงานใช้ Google Thai ผ่าน gTTS ปรับระดับเสียงและความเร็ว
+เสียงกระซิบใช้ Microsoft Niwat ผ่าน edge-tts ประมวลผลในเครื่อง
+https://github.com/rany2/edge-tts • LGPL-3.0 • https://github.com/pndurette/gTTS • MIT
+สิทธิ์ซอฟต์แวร์ข้างต้นครอบคลุมตัวไลบรารี การใช้เสียงสังเคราะห์ขึ้นกับเงื่อนไขของผู้ให้บริการ
+ผู้เผยแพร่ต้องตรวจสิทธิ์วัตถุดิบและเปลี่ยนเป็นเสียงที่ได้รับอนุญาตก่อนลงช่อง
+
+เครื่องมือ
+three.js r170 • MIT • https://github.com/mrdoob/three.js
+Lemo-Opuscar • https://github.com/lemomo-ai/lemo-opuscar
+Playwright • Apache-2.0 • https://github.com/microsoft/playwright
+FFmpeg • https://ffmpeg.org
+NumPy, SciPy, SoundFile, Pillow • ใช้สร้างเสียงและตรวจไฟล์
