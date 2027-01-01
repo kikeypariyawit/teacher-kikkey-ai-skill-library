@@ -1,3 +1,9 @@
+# 2027-01-02 — Animation quality skills
+
+- Vendored `watch`, `motionmaxxing`, `earshot` and `copy-video-style`, plus four styles (`low-poly`, `stick-figure`, `map-route`, `breakdown`) with their shared kit, at pinned commits with upstream licenses.
+- Linked the existing `cartoon-shorts-kit` into `.claude/skills/` so Claude Code discovers it.
+- Added the Thai guide `docs/ANIMATION_SKILLS_GUIDE_2027-01-02.md` with examples, setup, provenance and safety notes.
+
 # 2026-12-17 — Meng To 3D & procedural film extension
 
 - Vendored eight selected MIT-licensed skills from MengTo/Skills at commit `d78598e2100ea55bae02f509e84ed9a31c154fd4` with supporting files and upstream licenses.

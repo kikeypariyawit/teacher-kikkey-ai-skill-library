@@ -5,3 +5,9 @@ __pycache__/
 
 # local backups / deleted skills
 .trash/
+
+# local setup files of vendored animation skills
+vendor/claude-animation-skills/kit/node_modules/
+vendor/claude-animation-skills/kit/.venv/
+vendor/claude-animation-skills/kit/models/
+vendor/claude-animation-skills/kit/vendor/
