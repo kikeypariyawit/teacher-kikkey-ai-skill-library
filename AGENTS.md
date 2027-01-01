@@ -72,7 +72,7 @@ A reusable operating system for recurring creative, education, marketing, AI-fil
 ### Animation review and styles (vendored)
 - Inspect a rendered clip frame by frame → `watch` (prefer the `local` engine; never ask for API keys in chat; do not upload BEV children's footage).
 - Brand film / logo sting with critique gates → `motionmaxxing`; 2D characters in a 3D world → `cartoon-shorts-kit`; reference style card → `copy-video-style`; sound effects → `earshot`.
-- Named looks → `low-poly`, `stick-figure`, `map-route`, `breakdown`. Use one style owner per clip.
+- Named looks → `ps2`, `roblox` (video style only; game design stays with the Roblox directors), `low-poly`, `stick-figure`, `map-route`, `breakdown`. Use one style owner per clip.
 - Setup, examples and pinned sources: `docs/ANIMATION_SKILLS_GUIDE_2027-01-02.md`.
 
 ### Image

@@ -66,7 +66,7 @@ Approved references define identity/state. Prompts direct what those approved as
 - Load only the skills needed for the current scene; existing Three.js and motion-design skills remain available.
 
 ### Animation review and styles
-- `watch`, `motionmaxxing`, `cartoon-shorts-kit`, `copy-video-style`, `earshot`, `low-poly`, `stick-figure`, `map-route`, `breakdown`. See [the Thai guide with examples](docs/ANIMATION_SKILLS_GUIDE_2027-01-02.md).
+- `watch`, `motionmaxxing`, `cartoon-shorts-kit`, `copy-video-style`, `earshot`, `ps2`, `roblox`, `low-poly`, `stick-figure`, `map-route`, `breakdown`. See [the Thai guide with examples](docs/ANIMATION_SKILLS_GUIDE_2027-01-02.md).
 
 ## Repository structure
 
