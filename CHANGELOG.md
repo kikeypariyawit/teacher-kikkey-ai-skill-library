@@ -1,3 +1,7 @@
+# 2027-01-02 — PS2 and Roblox animation styles
+
+- Added the `ps2` and `roblox` styles from the already pinned `claude-animation-skills` commit, with Thai examples and brand-use notes.
+
 # 2027-01-02 — Animation quality skills
 
 - Vendored `watch`, `motionmaxxing`, `earshot` and `copy-video-style`, plus four styles (`low-poly`, `stick-figure`, `map-route`, `breakdown`) with their shared kit, at pinned commits with upstream licenses.
